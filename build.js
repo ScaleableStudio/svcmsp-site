@@ -9,6 +9,14 @@ const s = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.json'), 'utf8'))
 // noindex, so tools/check-enquiry.js can test the real enquiry route (#19) before go-live. No gate is skipped for site/.
 const LIVE_TEST = process.argv.includes('--live-test');
 const formSection = s.pages.flatMap(pg => pg.sections || []).find(x => x.type === 'form');
+// Live wording: any page or section may carry "production": { ...keys }, which replace its own keys in a live build
+// (the concept keeps its preview wording). The form reads its production block directly.
+const overlay = o => {
+  if (!o || typeof o !== 'object') return;
+  if (!Array.isArray(o) && o.production && o.type !== 'form') Object.assign(o, o.production);
+  for (const [k, v] of Object.entries(o)) if (k !== 'production') overlay(v);
+};
+if (s.concept === false || LIVE_TEST) overlay(s.pages);
 if (s.concept === false) {
   const a = s.liveApproval || {};
   if (!/^(Ken|Ann|Marty)$/.test(a.by || '') || !a.date || !a.where) throw new Error('Live build refused: record liveApproval { by, date, where } first (LIVE RULE).');
@@ -75,7 +83,7 @@ const sections = {
 ${live ? `<p class="lead" id="form-preview">${esc(pr.lede)}</p>` : `<aside class="preview-notice" id="form-preview"><h3>${esc(s.enquiry.noticeTitle)}</h3><p>${esc(s.enquiry.notice)}</p></aside>`}
 <noscript><p class="draft">${esc(live ? pr.noScript : s.enquiry.noScript)}</p></noscript>
 <form id="enquiry" class="enquiry" novalidate aria-describedby="form-preview"${live ? ` data-endpoint="${esc(s.enquiry.endpoint)}" data-sending="${esc(pr.sending)}" data-sent="${esc(pr.after)}" data-failed="${esc(pr.failed)}"` : ''}>
-<fieldset disabled><legend class="sr-only">${esc(x.h2)}</legend>
+<fieldset disabled><legend class="sr-only">${esc(live ? pr.h2 : x.h2)}</legend>
 <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
 <div class="field"><label for="f-org">Organization or office <span class="opt">(optional)</span></label><input id="f-org" name="organization" type="text" autocomplete="organization"></div>
@@ -154,4 +162,14 @@ fs.writeFileSync(path.join(out, 'favicon.svg'), markSvg('', '').replace(' aria-h
 fs.writeFileSync(path.join(out, 'CNAME'), s.host + '\n');
 fs.writeFileSync(path.join(out, 'robots.txt'), noindex ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${baseUrl}sitemap.xml\n`);
 if (!s.concept) fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${s.pages.map(pg => `<url><loc>${baseUrl}${pg.file === 'index.html' ? '' : pg.file}</loc></url>`).join('\n')}\n</urlset>\n`);
+// A live page must carry no preview wording: scan the visible text of every generated page (scripts removed).
+if (!s.concept) {
+  const left = [];
+  for (const f of fs.readdirSync(out).filter(n => n.endsWith('.html'))) {
+    const text = fs.readFileSync(path.join(out, f), 'utf8').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '')
+      .replace(/<meta [^>]*content="([^"]*)"[^>]*>/g, ' $1 ').replace(/<[^>]+>/g, ' ');
+    for (const m of text.match(/\(proposed\)|demonstration|does not send|concept form|\bpreview\b|\[[A-Za-z][^\]<]{2,}\]/gi) || []) { const i = text.indexOf(m); left.push(`${f}: "${text.slice(Math.max(0, i - 40), i + m.length + 20).replace(/\s+/g, ' ').trim()}"`); }
+  }
+  if (left.length) { fs.rmSync(out, { recursive: true, force: true }); throw new Error('Live build refused: preview wording left in the pages (add production wording in site.json): ' + [...new Set(left)].join('; ')); }
+}
 console.log(`built ${LIVE_TEST ? '.live-test/ (live form test, noindex, never published)' : 'site/'} (${s.pages.length} pages + 404) for ${s.host} (concept=${s.concept})`);

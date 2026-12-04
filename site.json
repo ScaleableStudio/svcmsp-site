@@ -10,7 +10,7 @@
   "statement": "A private technology management firm with an executive concierge experience.",
   "tagline": "Technology stewardship, personally delivered.",
   "parent": {
-    "label": "A brand of Scalable Studio LLC",
+    "label": "A brand of Scalable Studio System LLC",
     "url": "https://scalablestudio.online/"
   },
   "conceptBanner": "CONCEPT PREVIEW · not the live site · proposed content for review",
@@ -688,7 +688,10 @@
               "title": "Accountability",
               "body": "Commitments, escalations and outcomes are documented."
             }
-          ]
+          ],
+          "production": {
+            "eyebrow": "The Sovereign Standard"
+          }
         },
         {
           "type": "steps",
@@ -795,7 +798,13 @@
               "title": "Changes approved",
               "body": "Your written approval before material, disruptive or higher-risk changes."
             }
-          ]
+          ],
+          "production": {
+            "draft": null,
+            "eyebrow": "In every engagement",
+            "h2": "What each agreement commits us to",
+            "intro": "These practices are written into every client agreement and put in place for each engagement, scaled to what you entrust to us."
+          }
         },
         {
           "type": "split",
@@ -857,7 +866,7 @@
     {
       "file": "about.html",
       "title": "About · Sovereign Vanguard",
-      "description": "Sovereign Vanguard is a private technology management firm with an executive concierge experience. A brand of Scalable Studio LLC.",
+      "description": "Sovereign Vanguard is a private technology management firm with an executive concierge experience. A brand of Scalable Studio System LLC.",
       "hero": {
         "eyebrow": "About",
         "h1": "Quiet authority. Personal care.",
@@ -900,9 +909,9 @@
         {
           "type": "intro",
           "eyebrow": "Our family",
-          "h2": "A brand of Scalable Studio LLC",
+          "h2": "A brand of Scalable Studio System LLC",
           "paras": [
-            "Sovereign Vanguard is a brand of Scalable Studio LLC."
+            "Sovereign Vanguard is a brand of Scalable Studio System LLC."
           ],
           "link": {
             "label": "Visit Scalable Studio",
@@ -955,7 +964,7 @@
             "_about": "Approved #17 wording for when the real enquiry route (#19) is wired and tested; not used while concept is true.",
             "lede": "Tell us a little about your needs. A member of our team will reply to arrange a confidential conversation.",
             "note": "Please do not send passwords, account numbers or sensitive records through this form.",
-            "after": "Thank you. Your message has reached our team. We will reply within [reply time, from Ann's #18 answers].",
+            "after": "Thank you. Your message has reached our team. We will reply within one business day.",
             "h2": "Send us a message",
             "button": "Send request",
             "sending": "Sending your message...",
@@ -966,10 +975,18 @@
               "body": "A member of our team reads your message and replies to arrange a conversation."
             },
             "needsReview": [],
-            "_needsReview": "Ken approved the drafted wording 2026-12-04 (\"Approved\"; dev@ arrival of the real test confirmed the same day). A live build still refuses while any text holds a placeholder in square brackets: the reply time from #18."
+            "_needsReview": "Ken approved the drafted wording 2026-12-04 and set the reply time (one business day) the same day."
           }
         }
-      ]
+      ],
+      "production": {
+        "description": "Request a private consultation with Sovereign Vanguard. A member of our team replies within one business day.",
+        "hero": {
+          "eyebrow": "Contact",
+          "h1": "Request a private consultation.",
+          "lede": "A private conversation is the first step."
+        }
+      }
     },
     {
       "file": "legal.html",
@@ -1006,7 +1023,53 @@
                 "We aim for this website to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA: it works with a keyboard, with screen readers, at 320 px wide and when zoomed. If anything is difficult to use, please tell us through the contact page and we will help."
               ]
             }
-          ]
+          ],
+          "production": {
+            "draft": null,
+            "parts": [
+              {
+                "id": "privacy",
+                "h2": "Privacy policy",
+                "paras": [
+                  "Who we are. Sovereign Vanguard is a brand of Scalable Studio System LLC (\"we\"). This policy covers this website. Effective 4 December 2026.",
+                  "What we collect. What you type into the consultation form: your name, email address, organization (if you give it), who you are enquiring for and your message. Aggregate visit statistics from Cloudflare Web Analytics: page views, referring sites, countries and page speed; it sets no cookies, stores no personal data and does not fingerprint your device. Our website host, GitHub Pages, may process technical request data such as IP addresses to deliver and secure the site, under its own privacy terms.",
+                  "The site sets no cookies and uses no advertising or tracking pixels. Its typefaces are served from this website, so your browser makes no third-party font request. We do not sell personal data.",
+                  "Why. To answer your enquiry and discuss possible services, and to understand, in aggregate, how the site is used and how fast it loads.",
+                  "Where it goes. Form messages pass through our own form service and our email provider to a Scalable Studio System email inbox. Statistics are processed by Cloudflare. We share personal data only with these service providers, and only to run the site and reply to you.",
+                  "How long we keep it. Form messages are kept for up to 24 months and then deleted, unless they become part of a service agreement. Aggregate statistics contain no personal data.",
+                  "Your choices. You may ask what we hold about you, or ask us to correct or delete it, through the consultation form. We will reply within one business day and follow applicable law.",
+                  "Please do not send passwords, account numbers or sensitive records through this website.",
+                  "Children. The site is not intended for children under 13, and we do not knowingly collect their data.",
+                  "Changes. We will post any change on this page with a new effective date. Contact: use the consultation form."
+                ]
+              },
+              {
+                "id": "terms",
+                "h2": "Terms of use",
+                "paras": [
+                  "Who operates the site. This website is operated by Scalable Studio System LLC, doing business as Sovereign Vanguard. Effective 4 December 2026.",
+                  "Using the site. You may view the site and print pages for your own reference. Do not copy, change or republish its content without our written permission, or use the site in a way that harms it or other visitors.",
+                  "No offer or guarantee. The site describes services in general terms. Nothing on it is an offer, a price, a promise or a guarantee. Services are provided only under a written agreement that sets the scope, price, responsibilities and ownership. Pricing is set per job.",
+                  "Intellectual property. Text, images, design and code on the site belong to Scalable Studio System LLC or its licensors. Names and marks of other companies belong to their owners.",
+                  "Links. Links to other sites are for convenience. We are not responsible for their content or practices.",
+                  "Disclaimer. The site is provided \"as is\", for general information. It is not legal, financial, investment or technical advice for your situation.",
+                  "Limitation of liability. To the fullest extent the law allows, Scalable Studio System LLC is not liable for any indirect, incidental or consequential loss arising from use of this website. Nothing in these terms limits liability that cannot be limited by law.",
+                  "Governing law. These terms are governed by the laws of the state in which Scalable Studio System LLC is organized, without regard to its conflict-of-law rules.",
+                  "Changes. We may update these terms; the effective date above shows the current version. Contact: use the consultation form."
+                ]
+              },
+              {
+                "id": "accessibility",
+                "h2": "Accessibility statement",
+                "paras": [
+                  "Our aim. We want everyone to be able to use this website. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.",
+                  "How we check. Automated accessibility testing, rendered colour-contrast measurement, keyboard checks, and layouts tested from 320 pixels wide to large screens.",
+                  "Tell us. If something is hard to use, please tell us through the consultation form, including the page and what happened. We will reply within one business day.",
+                  "This statement was prepared on 4 December 2026 and is reviewed when the site changes."
+                ]
+              }
+            ]
+          }
         }
       ]
     }
@@ -1086,5 +1149,10 @@
     "_about": "Cloudflare Web Analytics, cookieless (#22, Ken 2026-11-24). Loaded only by a live build. The site token is public by design (it appears in every page), so it is kept here; Ken creates the site in Cloudflare at go-live and pastes the token. A live build refuses while it is null.",
     "provider": "cloudflare-web-analytics",
     "token": null
+  },
+  "_goLiveDecisions": {
+    "by": "Ken",
+    "date": "2026-12-04",
+    "where": "Claude Code session (Peter-Simon): reply time one business day; legal pages finalized now from the 2026-11-24 drafts (attorney review optional, later); security practices presented as what each engagement includes; launch on svcmsp.scalablestudio.online, domain later; legal entity Scalable Studio System LLC (Brand Standards V4.4); governing-law state not named."
   }
 }
