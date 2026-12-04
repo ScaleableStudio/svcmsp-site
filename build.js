@@ -5,15 +5,25 @@
 const fs = require('fs');
 const path = require('path');
 const s = JSON.parse(fs.readFileSync(path.join(__dirname, 'site.json'), 'utf8'));
+// node build.js --live-test: the live form and pages, written to .live-test/ (git-ignored, never published), still
+// noindex, so tools/check-enquiry.js can test the real enquiry route (#19) before go-live. No gate is skipped for site/.
+const LIVE_TEST = process.argv.includes('--live-test');
+const formSection = s.pages.flatMap(pg => pg.sections || []).find(x => x.type === 'form');
 if (s.concept === false) {
   const a = s.liveApproval || {};
   if (!/^(Ken|Ann|Marty)$/.test(a.by || '') || !a.date || !a.where) throw new Error('Live build refused: record liveApproval { by, date, where } first (LIVE RULE).');
-  throw new Error('Live build refused: implement and verify the real enquiry route first (planning issue #19). The current form is a local preview only.');
+  const prod = formSection.production;
+  if (prod.needsReview && prod.needsReview.length) throw new Error('Live build refused: form wording still needs Ann\'s review: ' + prod.needsReview.join(', ') + ' (site.json form production.needsReview).');
+  const holes = JSON.stringify(prod).match(/\[[^\]"]+\]/g);
+  if (holes) throw new Error('Live build refused: form wording still has placeholders: ' + holes.join(' '));
+  if (!s.enquiry.endpoint) throw new Error('Live build refused: no enquiry endpoint (#19).');
 }
+if (LIVE_TEST) s.concept = false;
+const noindex = s.concept || LIVE_TEST;
 const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const p = s.palette;
 const img = s.images.set;
-const out = path.join(__dirname, 'site');
+const out = path.join(__dirname, LIVE_TEST ? '.live-test' : 'site');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'img'), { recursive: true });
 for (const f of fs.readdirSync(path.join(__dirname, 'assets/img'))) fs.copyFileSync(path.join(__dirname, 'assets/img', f), path.join(out, 'img', f));
@@ -55,23 +65,25 @@ const sections = {
   audience: x => `<section class="band aud"${x.id ? ` id="${esc(x.id)}"` : ''}><div class="wrap split-text"><div>${head(x.eyebrow, x.h2)}${x.paras.map(t => `<p>${esc(t)}</p>`).join('')}</div><div class="card">${ul(x.list)}</div></div></section>`,
   values: x => `<section class="band dark"><div class="wrap">${head(x.eyebrow, x.h2)}<ul class="values">${x.list.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div></section>`,
   cta: () => `<section class="band dark cta-band"><div class="wrap narrow center">${markSvg('cta-mark')}<h2>A private conversation is the first step.</h2><p class="lead">Tell us what you are responsible for. We will listen, and if we can serve you well, we will say exactly how.</p><p>${btn(s.cta.label, s.cta.href, 'btn btn-light')}</p><p class="next">A short, confidential conversation about your needs. No obligation.</p></div></section>`,
-  form: x => `<section class="band"><div class="wrap split-text form-wrap"><div><h2>${esc(x.h2)}</h2>
-<aside class="preview-notice" id="form-preview"><h3>${esc(s.enquiry.noticeTitle)}</h3><p>${esc(s.enquiry.notice)}</p></aside>
-<noscript><p class="draft">${esc(s.enquiry.noScript)}</p></noscript>
-<form id="enquiry" class="enquiry" novalidate aria-describedby="form-preview">
+  // Concept: a disclosed demonstration that sends nothing. Live (#19): the same form posts to s.enquiry.endpoint.
+  form: x => { const live = !s.concept, pr = x.production, next = live && pr.next0 ? [pr.next0, ...x.next.slice(1)] : x.next;
+    return `<section class="band"><div class="wrap split-text form-wrap"><div><h2>${esc(live ? pr.h2 : x.h2)}</h2>
+${live ? `<p class="lead" id="form-preview">${esc(pr.lede)}</p>` : `<aside class="preview-notice" id="form-preview"><h3>${esc(s.enquiry.noticeTitle)}</h3><p>${esc(s.enquiry.notice)}</p></aside>`}
+<noscript><p class="draft">${esc(live ? pr.noScript : s.enquiry.noScript)}</p></noscript>
+<form id="enquiry" class="enquiry" novalidate aria-describedby="form-preview"${live ? ` data-endpoint="${esc(s.enquiry.endpoint)}" data-sending="${esc(pr.sending)}" data-sent="${esc(pr.after)}" data-failed="${esc(pr.failed)}"` : ''}>
 <fieldset disabled><legend class="sr-only">${esc(x.h2)}</legend>
 <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
 <div class="field"><label for="f-org">Organization or office <span class="opt">(optional)</span></label><input id="f-org" name="organization" type="text" autocomplete="organization"></div>
 <div class="field"><label for="f-type">I am enquiring for</label><select id="f-type" name="type" required><option value="">Choose one</option>${x.options.map(o => `<option>${esc(o)}</option>`).join('')}</select></div>
-<div class="field"><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" rows="5" required aria-describedby="f-privacy"></textarea><p class="hint" id="f-privacy">${esc(x.privacy)}</p></div>
+<div class="field"><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" rows="5" required maxlength="4000" aria-describedby="f-privacy"></textarea><p class="hint" id="f-privacy">${esc(live ? pr.note : x.privacy)}</p></div>
 <div class="field check"><input id="f-ok" name="consent" type="checkbox" required><label for="f-ok">I agree to be contacted about this enquiry.</label></div>
-<p class="error" id="f-error" role="alert" hidden></p>
-<button class="btn btn-dark" type="submit">${esc(s.enquiry.button)}</button>
+${live ? '<div class="trap" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>\n' : ''}<p class="error" id="f-error" role="alert" hidden></p>
+<button class="btn btn-dark" type="submit">${esc(live ? pr.button : s.enquiry.button)}</button>
 <p class="status" id="f-status" role="status" hidden>${esc(s.concept ? x.conceptMessage : '')}</p>
 </fieldset>
 </form></div>
-<aside><h2 class="h3">What happens next</h2><ol class="next-steps">${x.next.map(n => `<li><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></li>`).join('')}</ol>${x.appointments ? `<p class="small">${esc(x.appointments)}</p>` : ''}</aside></div></section>`,
+<aside><h2 class="h3">What happens next</h2><ol class="next-steps">${next.map(n => `<li><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></li>`).join('')}</ol>${x.appointments ? `<p class="small">${esc(x.appointments)}</p>` : ''}</aside></div></section>`; },
   legal: x => `<section class="band"><div class="wrap narrow">${draft(x.draft)}${x.parts.map(pt => `<div class="legal" id="${pt.id}"><h2>${esc(pt.h2)}</h2>${pt.paras.map(t => `<p>${esc(t)}</p>`).join('')}</div>`).join('')}</div></section>`
   ,gallery: x => `<section class="band"><div class="wrap"><div class="art-gallery">${x.items.map(i => `<figure>${pic(i.image, '(max-width: 760px) 90vw, 550px')}<figcaption><h2 class="h3">${esc(i.title)}</h2><p>${esc(i.caption)}</p></figcaption></figure>`).join('')}</div></div></section>`
 };
@@ -99,7 +111,7 @@ const page = pg => {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(pg.title)}</title>
 <meta name="description" content="${esc(pg.description)}">
-${s.concept ? '<meta name="robots" content="noindex, nofollow">\n' : `<link rel="canonical" href="${baseUrl}${isHome ? '' : pg.file}">\n`}<meta name="theme-color" content="${p.midnight}">
+${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : `<link rel="canonical" href="${baseUrl}${isHome ? '' : pg.file}">\n`}<meta name="theme-color" content="${p.midnight}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(s.name)}"><meta property="og:title" content="${esc(pg.title)}"><meta property="og:description" content="${esc(pg.description)}">
 <meta property="og:image" content="${baseUrl}img/og-1200.jpg"><meta property="og:image:alt" content="${esc(img.og.alt)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/${s.fonts.files[0].file}" as="font" type="font/woff2" crossorigin>
@@ -136,6 +148,6 @@ fs.writeFileSync(path.join(out, '404.html'), page({ file: '404.html', title: `Pa
   hero: { eyebrow: 'Not found', h1: 'This page could not be found.', lede: 'It may have moved. The links above will take you where you need to go.' }, sections: [{ type: 'cta' }] }));
 fs.writeFileSync(path.join(out, 'favicon.svg'), markSvg('', '').replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg"').replace('<path d="M10', `<rect width="72" height="72" fill="${p.midnight}"/><path d="M10`));
 fs.writeFileSync(path.join(out, 'CNAME'), s.host + '\n');
-fs.writeFileSync(path.join(out, 'robots.txt'), s.concept ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${baseUrl}sitemap.xml\n`);
+fs.writeFileSync(path.join(out, 'robots.txt'), noindex ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${baseUrl}sitemap.xml\n`);
 if (!s.concept) fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${s.pages.map(pg => `<url><loc>${baseUrl}${pg.file === 'index.html' ? '' : pg.file}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log(`built site/ (${s.pages.length} pages + 404) for ${s.host} (concept=${s.concept})`);
+console.log(`built ${LIVE_TEST ? '.live-test/ (live form test, noindex, never published)' : 'site/'} (${s.pages.length} pages + 404) for ${s.host} (concept=${s.concept})`);

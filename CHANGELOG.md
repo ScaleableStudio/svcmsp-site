@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-04 — #19 enquiry route (Ken: "approved")
+
+- **Route:** a live build's form posts to `https://forms.scalablestudio.ai/api/enquiry` (`site.json` `enquiry.endpoint`), which emails the request to dev@scalablestudio.online (Ken's #19 decision, 2026-11-24). The endpoint lives in Scriptorium (`Projects/ScalableStudio/revamp-online/deploy`, Liberty `ss-forms.service`) and accepts only this site's addresses.
+- **Concept preview unchanged:** while `concept` is true the form still sends nothing (same notice, same checks).
+- **Live build gates:** besides `liveApproval`, a live build now refuses while `production.needsReview` lists wording for Ann (drafted: section heading, button, sending/failure lines, no-JavaScript line, first next step) or any text still holds a `[placeholder]` (the reply time from #18).
+- **Test without publishing:** `node build.js --live-test` writes the live pages to `.live-test/` (git-ignored, noindex); `node tools/check-enquiry.js` drives that form under the real site address: payload, thank-you, refusal, network failure, axe. `--send` adds one real request to dev@.
+- **Spam:** a hidden trap field; the endpoint also limits each visitor to five messages an hour.
+
 ## 2026-12-03 — #20 production build, as a concept preview (Ken: "yes")
 
 - **Hero (#13):** the approved prism-arch picture, from the private repo's 64K master crops (`hero-prism.png` 16:9, `hero-prism-mobile.png` 4:5); new alt text; a visible "Concept art." label on the home hero. `tools/make-images.js --only hero,hero-m` remade only those two sets.

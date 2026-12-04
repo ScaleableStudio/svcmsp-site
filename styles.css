@@ -2,6 +2,7 @@
 :root{--display:'Cormorant Garamond',Georgia,'Times New Roman',serif;--body:'Manrope',system-ui,'Segoe UI',Arial,sans-serif;--rule:rgba(199,169,107,.45)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
