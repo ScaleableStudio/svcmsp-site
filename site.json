@@ -965,16 +965,8 @@
               "title": "A personal reply",
               "body": "A member of our team reads your message and replies to arrange a conversation."
             },
-            "needsReview": [
-              "h2",
-              "button",
-              "sending",
-              "noScript",
-              "failed",
-              "next0",
-              "after (reply time)"
-            ],
-            "_needsReview": "Wording drafted by Peter-Simon 2026-12-04 for #19 (lede, note and after are Ken-approved #17). A live build refuses while this list is not empty or any text still holds a [placeholder]: Ann reviews, then empty the list."
+            "needsReview": [],
+            "_needsReview": "Ken approved the drafted wording 2026-12-04 (\"Approved\"; dev@ arrival of the real test confirmed the same day). A live build still refuses while any text holds a placeholder in square brackets: the reply time from #18."
           }
         }
       ]
@@ -1089,5 +1081,10 @@
         ]
       }
     ]
+  },
+  "analytics": {
+    "_about": "Cloudflare Web Analytics, cookieless (#22, Ken 2026-11-24). Loaded only by a live build. The site token is public by design (it appears in every page), so it is kept here; Ken creates the site in Cloudflare at go-live and pastes the token. A live build refuses while it is null.",
+    "provider": "cloudflare-web-analytics",
+    "token": null
   }
 }
