@@ -1,5 +1,14 @@
 # Changes
 
+## 2026-12-03 — #20 production build, as a concept preview (Ken: "yes")
+
+- **Hero (#13):** the approved prism-arch picture, from the private repo's 64K master crops (`hero-prism.png` 16:9, `hero-prism-mobile.png` 4:5); new alt text; a visible "Concept art." label on the home hero. `tools/make-images.js --only hero,hero-m` remade only those two sets.
+- **Copy (#16, #17, Ken-approved 2026-11-24):** homepage copy with tagline "Technology stewardship, personally delivered."; five packages (Essential, Executive, Sovereign, Vanguard, Reserve) with no prices; professional-service firms added; Discover step, "How requests work", "How we use AI" and "This website"; security heading "Protection, described honestly."; service families final (no "(proposed)").
+- **Operator (#9):** "A brand of Scalable Studio LLC" in the footer and on About.
+- **Fonts (#11):** Cormorant Garamond and Manrope self-hosted from `assets/fonts/` with their OFL texts; no Google Fonts request. Privacy draft updated to say so.
+- **Checks:** `tools/check.js` and `tools/check-interactions.js` now load the site over a loopback server (`tools/serve-site.js`), since self-hosted fonts cannot load from file:// URLs. Both pass: every page at 1440/768/390/320 with no overflow, failed requests, console errors or axe WCAG 2.2 AA violations; 239 interaction, reflow and link checks.
+- **Still concept:** banner, noindex, robots disallow, `liveApproval:null`, the non-sending form (approved production wording kept unused in `site.json` until #19), legal drafts until #18, analytics only at go-live.
+
 ## 2026-11-13 — Shared planning context
 
 Added AGENTS.md and a CLAUDE.md import pointing both assistants to the private current brand/business guidance and Ken's five-tier planning decision. Pricing/scope remain unconfirmed. This is an instruction/documentation update; website design and customer-facing copy are unchanged.

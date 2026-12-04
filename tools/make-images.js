@@ -1,7 +1,7 @@
 // Makes the site's web images from the vision board masters (private repo, sibling folder) into assets/img/.
 // Run locally when the vision art changes, then commit assets/img/ (GitHub Actions only runs build.js).
 // Uses sharp from Scriptorium's Workshop/Bezalel/web-tools. Never upscales; strips metadata.
-// Usage (from the repo root): node tools/make-images.js
+// Usage (from the repo root): node tools/make-images.js [--only hero,hero-m]
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -15,7 +15,8 @@ fs.mkdirSync(out, { recursive: true });
 sharp.cache(false);
 
 (async () => {
-  for (const [key, img] of Object.entries(cfg.set)) {
+  const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;
+  for (const [key, img] of Object.entries(cfg.set).filter(([k]) => !only || only.includes(k))) {
     const master = path.join(src, img.master);
     const meta = await sharp(master).metadata();
     for (const w of img.widths) {

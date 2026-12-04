@@ -20,6 +20,7 @@ const widths = qa.widths;
 const budget = qa.pageBudgetBytes;
 
 (async () => {
+  const srv = await require('./serve-site').start(); // loopback http: self-hosted fonts cannot load from file://
   const browser = await chromium.launch({ headless: true });
   const results = []; let failures = 0;
   const fail = (msg) => { failures++; console.log('  FAIL ' + msg); };
@@ -31,7 +32,7 @@ const budget = qa.pageBudgetBytes;
         page.on('requestfailed', r => { const why = (r.failure() || {}).errorText || ''; if (/ERR_ABORTED/.test(why) && r.url().startsWith('file:') && fs.existsSync(require('url').fileURLToPath(r.url()))) aborted.push(r.url()); else failed.push(r.url() + ' ' + why); });
         page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
         page.on('response', r => { transfers.push(r.body().then(body => { bytes += body.length; }).catch(() => {})); });
-        await page.goto(pathToFileURL(path.join(site, pg)).href, { waitUntil: 'networkidle' });
+        await page.goto(srv.url(pg), { waitUntil: 'networkidle' });
         await page.evaluate(async () => { await document.fonts.ready; for (const i of document.images) { i.loading = 'eager'; await i.decode().catch(() => {}); } });
         await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await page.waitForTimeout(300); await page.evaluate(() => window.scrollTo(0, 0));
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
@@ -57,7 +58,7 @@ const budget = qa.pageBudgetBytes;
     // enquiry form: empty submit shows an error; a complete submit shows the concept message and sends nothing
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     const posts = []; page.on('request', r => { if (r.method() !== 'GET') posts.push(r.url()); });
-    await page.goto(pathToFileURL(path.join(site, 'contact.html')).href);
+    await page.goto(srv.url('contact.html'));
     await page.click('#enquiry button[type=submit]');
     const errShown = await page.isVisible('#f-error');
     await page.fill('#f-name', 'Test'); await page.fill('#f-email', 'test@example.com');
@@ -68,7 +69,7 @@ const budget = qa.pageBudgetBytes;
     if (!errShown || !okShown || posts.length) fail('enquiry form behaviour');
     await page.close();
     fs.writeFileSync(path.join(root, qa.report), JSON.stringify({ date: new Date().toISOString(), widths, failures, results }, null, 2) + '\n');
-  } finally { await browser.close(); }
+  } finally { await browser.close(); await srv.close(); }
   console.log(failures ? `${failures} problem(s)` : 'all checks passed');
   process.exit(failures ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
