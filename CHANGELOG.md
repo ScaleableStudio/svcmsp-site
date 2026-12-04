@@ -4,6 +4,14 @@
 
 - **#19 done:** endpoint deployed on Liberty; one real request reached dev@ (Ken confirmed arrival). Ken approved the drafted form wording, so `production.needsReview` is empty.
 - **Analytics (#22):** `site.json` `analytics.token` (Cloudflare Web Analytics, cookieless; the site token is public by design). The beacon loads only in a live build, never in the concept or `--live-test`.
+- **Go-live content (Ken's decisions, 2026-12-04):**
+  - reply time "one business day";
+  - final privacy, terms and accessibility text from the 11-24 drafts: no address published, 24-month retention, no governing-law state named;
+  - the security practices presented as what each agreement commits us to;
+  - legal entity "Scalable Studio System LLC" (Brand Standards V4.4) in the footer, About and legal page;
+  - launch on svcmsp.scalablestudio.online, with the domain later.
+  
+  Live wording sits in `production` blocks on pages and sections. A live build also scans its rendered pages and refuses any preview wording that is left.
 - **Live build now refuses, in this order, until:** `liveApproval` is recorded; no form text holds a bracketed placeholder (the #18 reply time); no section still carries a `draft` note (security.html controls list, legal.html until #18 review); `analytics.token` is set. Each gate was tested in a throwaway copy; with all four satisfied the build has analytics, canonical links, sitemap, open robots, no banner and the live form.
 
 ## 2026-12-04 — #19 enquiry route (Ken: "approved")
