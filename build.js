@@ -40,6 +40,8 @@ fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'img'), { recursive: true });
 for (const f of fs.readdirSync(path.join(__dirname, 'assets/img'))) fs.copyFileSync(path.join(__dirname, 'assets/img', f), path.join(out, 'img', f));
 // Self-hosted typefaces (Ken #11, 2026-11-24): only the files listed in site.json fonts.files, with their OFL texts.
+fs.mkdirSync(path.join(out, 'logo'), { recursive: true });
+fs.copyFileSync(path.join(__dirname, 'assets/logo/crest.svg'), path.join(out, 'logo/crest.svg'));
 fs.mkdirSync(path.join(out, 'fonts'), { recursive: true });
 for (const f of s.fonts.files.map(x => x.file).concat(s.fonts.licences)) {
   if (!/^[A-Za-z0-9-]+\.(woff2|txt)$/.test(f)) throw new Error('Invalid font file name ' + f);
@@ -49,8 +51,9 @@ const fontFaces = s.fonts.files.map(x => `@font-face{font-family:'${x.family}';f
 const baseUrl = `https://${s.host}/`;
 
 // ---------- pieces ----------
-// Placeholder SV mark until the real monogram exists (punch list #10): two strokes in a keystone frame.
-const markSvg = (cls, label) => `<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 72 72"${label ? ` role="img" aria-label="${label}"` : ' aria-hidden="true"'}><path d="M10 6h52v38L36 66 10 44z" fill="none" stroke="${p.champagne}" stroke-width="2"/><path d="M27 22c-6 0-8 7-1 9l6 2c7 2 5 10-2 10" fill="none" stroke="${p.ivory}" stroke-width="2.4" stroke-linecap="round"/><path d="M38 22l7 21 7-21" fill="none" stroke="${p.champagne}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+// SV crest (#10 concept, SV PR #36): assets/logo/crest.svg from tools/import-logo.js; variant in site.json logo.
+const [, , vbW, vbH] = s.logo.viewBox[s.logo.variant].split(' ').map(Number);
+const markSvg = (cls, label) => `<img${cls ? ` class="${cls}"` : ''} src="logo/crest.svg" width="${vbW}" height="${vbH}" alt="${label ? esc(label) : ''}">`;
 const extension = key => img[key].format === 'jpeg' ? 'jpg' : 'webp';
 const srcset = key => img[key].widths.map(w => `img/${key}-${w}.${extension(key)} ${w}w`).join(', ');
 const pic = (key, sizes, cls = '', eager = false) => {
@@ -127,7 +130,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : `<link rel="c
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(s.name)}"><meta property="og:title" content="${esc(pg.title)}"><meta property="og:description" content="${esc(pg.description)}">
 <meta property="og:image" content="${baseUrl}img/og-1200.jpg"><meta property="og:image:alt" content="${esc(img.og.alt)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/${s.fonts.files[0].file}" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>${fontFaces}${css}</style>
 </head>
 <body>
@@ -158,7 +161,7 @@ for (const pg of s.pages) fs.writeFileSync(path.join(out, pg.file), page(pg));
 if (s.concept && s.artworkReview) fs.writeFileSync(path.join(out, s.artworkReview.file), page(s.artworkReview));
 fs.writeFileSync(path.join(out, '404.html'), page({ file: '404.html', title: `Page not found · ${s.name}`, description: 'This page could not be found.',
   hero: { eyebrow: 'Not found', h1: 'This page could not be found.', lede: 'It may have moved. The links above will take you where you need to go.' }, sections: [{ type: 'cta' }] }));
-fs.writeFileSync(path.join(out, 'favicon.svg'), markSvg('', '').replace(' aria-hidden="true"', ' xmlns="http://www.w3.org/2000/svg"').replace('<path d="M10', `<rect width="72" height="72" fill="${p.midnight}"/><path d="M10`));
+for (const [f, to] of [['favicon.svg', 'favicon.svg'], ['favicon-32.png', 'favicon-32.png'], ['favicon-180.png', 'apple-touch-icon.png']]) fs.copyFileSync(path.join(__dirname, 'assets/logo', f), path.join(out, to));
 fs.writeFileSync(path.join(out, 'CNAME'), s.host + '\n');
 fs.writeFileSync(path.join(out, 'robots.txt'), noindex ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${baseUrl}sitemap.xml\n`);
 if (!s.concept) fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${s.pages.map(pg => `<url><loc>${baseUrl}${pg.file === 'index.html' ? '' : pg.file}</loc></url>`).join('\n')}\n</urlset>\n`);

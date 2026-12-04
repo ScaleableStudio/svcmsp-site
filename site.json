@@ -29,6 +29,15 @@
     "mist": "#D5DCE4",
     "paper": "#FBF8F2"
   },
+  "logo": {
+    "variant": "restrained",
+    "source": "../Sovereign-Vanguard-Concierge-MSP/brand/logo/out",
+    "viewBox": {
+      "restrained": "22 2 156 232",
+      "heritage": "-12 0 224 246"
+    },
+    "_note": "#10 concept crest (SV PR #36). Ken picks heritage or restrained; restrained is the default because laurels do not read at header size. Run node tools/import-logo.js after changing."
+  },
   "fonts": {
     "display": "Cormorant Garamond",
     "body": "Manrope",
