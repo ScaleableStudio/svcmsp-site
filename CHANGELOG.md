@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-04 — Lion crest replaces the placeholder mark (#10)
+
+- The header, footer and call-to-action now show the SV crest (concept, SV PR #36) instead of the placeholder keystone mark. Favicons are new: SVG, a 32 px PNG and a 180 px Apple touch icon.
+- `site.json` `logo.variant` is `restrained` (no laurels, because laurels do not read at header size). Set it to `heritage` and run `node tools/import-logo.js` to switch.
+- `tools/import-logo.js` copies only the crest geometry and the favicons from the private brand masters (no fonts, no text) into `assets/logo/`.
+- Checks: `tools/check.js` passes on all pages at every width; `tools/check-interactions.js` passes 229 checks.
+
 ## 2026-12-04 — #19 closed; go-live gates (#23)
 
 - **#19 done:** endpoint deployed on Liberty; one real request reached dev@ (Ken confirmed arrival). Ken approved the drafted form wording, so `production.needsReview` is empty.
