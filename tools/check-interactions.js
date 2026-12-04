@@ -9,9 +9,11 @@ const qa = JSON.parse(fs.readFileSync(path.join(root, 'qa.json')));
 const tools = path.resolve(root, cfg.images._toolsDir);
 require(path.join(tools, 'scripts/env'));
 const { chromium } = require(path.join(tools, 'node_modules/playwright'));
-const url = file => pathToFileURL(path.join(root, 'site', file)).href;
+let srv; const url = file => srv.url(file); // loopback http (tools/serve-site.js)
+const local = href => path.join(root, 'site', decodeURIComponent(new URL(href).pathname).replace(/^\/+/, '') || 'index.html');
 
 (async () => {
+  srv = await require('./serve-site').start();
   const browser = await chromium.launch();
   const results = [];
   const check = (name, passed) => { results.push({ name, passed }); assert.ok(passed, name); };
@@ -48,11 +50,11 @@ const url = file => pathToFileURL(path.join(root, 'site', file)).href;
     for (const pg of cfg.pages) {
       await page.goto(url(pg.file));
       const links = await page.locator('a[href]').evaluateAll(els => els.map(e => e.href));
-      for (const href of links.filter(h => h.startsWith('file:'))) {
-        const dest = new URL(href); check('File exists: ' + pg.file + ' -> ' + dest.pathname.split('/').pop(), fs.existsSync(fileURLToPath(dest)));
+      for (const href of links.filter(h => h.startsWith(srv.base))) {
+        const dest = new URL(href); check('File exists: ' + pg.file + ' -> ' + dest.pathname.split('/').pop(), fs.existsSync(local(href)));
         if (dest.hash) {
           // All generated IDs come from configuration, so no user-controlled markup is evaluated.
-          const content = fs.readFileSync(fileURLToPath(dest), 'utf8');
+          const content = fs.readFileSync(local(href), 'utf8');
           check('Fragment exists: ' + dest.hash, content.includes('id="' + decodeURIComponent(dest.hash.slice(1)) + '"'));
         }
       }
@@ -80,5 +82,5 @@ const url = file => pathToFileURL(path.join(root, 'site', file)).href;
     await offline.close();
     fs.writeFileSync(path.join(root, qa.regressionReport), JSON.stringify({ date: new Date().toISOString(), results }, null, 2) + '\n');
     console.log(results.length + ' interaction, reflow and local-link checks passed.');
-  } finally { await browser.close(); }
+  } finally { await browser.close(); await srv.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

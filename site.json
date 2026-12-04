@@ -1,5 +1,5 @@
 {
-  "_about": "Everything the Sovereign Vanguard concept site says and how it looks. Edit here, then: node build.js (writes site/). Copy comes from the approved blueprint (private repo Sovereign-Vanguard-Concierge-MSP/blueprint.md) and Ken's two v1.0 blueprints in its docs/. Packages, service families and safeguards are PROPOSED and say so; no prices, service levels, staff, offices, certifications or clients.",
+  "_about": "Everything the Sovereign Vanguard concept site says and how it looks. Edit here, then: node build.js (writes site/). Copy comes from the approved blueprint (private repo Sovereign-Vanguard-Concierge-MSP/blueprint.md) and Ken's two v1.0 blueprints in its docs/. Copy follows Ken's approved #16 homepage copy and #17 page content (private repo planning/, 2026-11-24); service families are final, safeguards stay proposed; no prices, service levels, staff, offices, certifications or clients.",
   "concept": true,
   "liveApproval": null,
   "_liveApproval": "LIVE RULE (Ken 2026-11-12): concept preview with noindex until Ken, Ann or Marty explicitly says go live. Then record { by, date, where } and set concept:false; build.js refuses otherwise.",
@@ -8,13 +8,13 @@
   "fullName": "Sovereign Vanguard Concierge MSP",
   "descriptor": "Private Technology & Concierge Managed Services",
   "statement": "A private technology management firm with an executive concierge experience.",
-  "tagline": "Uncompromising Protection. Exceptional Care.",
+  "tagline": "Technology stewardship, personally delivered.",
   "parent": {
-    "label": "A Scalable Studio company",
+    "label": "A brand of Scalable Studio LLC",
     "url": "https://scalablestudio.online/"
   },
   "conceptBanner": "CONCEPT PREVIEW · not the live site · proposed content for review",
-  "conceptFooter": "Concept preview for internal review. Service families, packages and safeguards are proposed and not yet offered. Original cinematic vector concept artwork.",
+  "conceptFooter": "Concept preview for internal review. Packages are scoped and quoted per agreement and not yet offered. Images are concept art.",
   "palette": {
     "midnight": "#101D2C",
     "champagne": "#C7A96B",
@@ -28,15 +28,40 @@
   "fonts": {
     "display": "Cormorant Garamond",
     "body": "Manrope",
-    "googleCss": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap",
-    "_licence": "Both SIL OFL (punch list #11 records the licence)."
+    "_licence": "Both SIL OFL 1.1, self-hosted (Ken #11, 2026-11-24): no Google Fonts request. Latin woff2 from Fontsource; licence texts from github.com/google/fonts.",
+    "files": [
+      {
+        "family": "Cormorant Garamond",
+        "weight": 500,
+        "file": "cormorant-garamond-500.woff2"
+      },
+      {
+        "family": "Cormorant Garamond",
+        "weight": 600,
+        "file": "cormorant-garamond-600.woff2"
+      },
+      {
+        "family": "Manrope",
+        "weight": 400,
+        "file": "manrope-400.woff2"
+      },
+      {
+        "family": "Manrope",
+        "weight": 600,
+        "file": "manrope-600.woff2"
+      }
+    ],
+    "licences": [
+      "OFL-CormorantGaramond.txt",
+      "OFL-Manrope.txt"
+    ]
   },
   "images": {
     "_toolsDir": "../../../Workshop/Bezalel/web-tools",
     "_masterDir": "../Sovereign-Vanguard-Concierge-MSP/vision",
     "set": {
       "hero": {
-        "master": "hero.png",
+        "master": "hero-prism.png",
         "widths": [
           1280,
           1920,
@@ -45,10 +70,10 @@
         "quality": 74,
         "w": 2560,
         "h": 1440,
-        "alt": "A stone arch in a dark midnight hall; its keystone glows champagne and fine light paths converge on it."
+        "alt": "Concept art: a stone path lit along its edges leads through an arch glowing with prism light, above a still alpine lake, towards snow peaks at dusk."
       },
       "hero-m": {
-        "master": "hero-mobile.png",
+        "master": "hero-prism-mobile.png",
         "widths": [
           720,
           1080
@@ -56,7 +81,7 @@
         "quality": 74,
         "w": 1080,
         "h": 1350,
-        "alt": "The lit keystone arch in a portrait composition."
+        "alt": "Concept art: the lit stone path and prism arch, with a snow peak behind, in a portrait composition."
       },
       "keystone": {
         "master": "detail-1.png",
@@ -176,22 +201,23 @@
   "pages": [
     {
       "file": "index.html",
-      "title": "Sovereign Vanguard · Private Technology & Concierge MSP",
-      "description": "Private technology management and concierge managed services for businesses, executives, families and fiduciary offices. One relationship. Defined responsibility.",
+      "title": "Sovereign Vanguard · Private Technology & Concierge Managed Services",
+      "description": "Private technology management with an executive concierge experience, for businesses, executives and private clients across the United States. One relationship. Defined responsibility.",
       "hero": {
         "type": "home",
         "eyebrow": "Private Technology & Concierge Managed Services",
         "h1": "Technology managed with authority. Service delivered with care.",
-        "lede": "One accountable relationship for your business, executive or private-office technology. We coordinate and manage everything included in your agreement. You retain ownership and approval.",
+        "lede": "One accountable relationship for your business, executive or private-office technology. We manage everything included in your agreement. You keep ownership and every decision.",
         "secondary": {
           "label": "Explore our approach",
           "href": "approach.html"
         },
-        "next": "Start with your needs. Agree the scope before work begins.",
+        "next": "Start with your needs. Agree the scope before any work begins.",
         "headlineLines": [
           "Technology managed with authority.",
           "Service delivered with care."
-        ]
+        ],
+        "caption": "Concept art."
       },
       "sections": [
         {
@@ -199,46 +225,80 @@
           "eyebrow": "The promise",
           "h2": "One relationship. Defined responsibility. Exceptional care.",
           "paras": [
-            "You should not have to manage the people who manage your technology. The proposed concierge model gives you one relationship owner to coordinate included work, keep you informed and bring decisions back to you."
+            "You should not have to manage the people who manage your technology. One relationship owner coordinates the work in your agreement, keeps you informed and brings every decision back to you."
           ],
           "cards": [
             {
               "title": "A single accountable relationship",
-              "body": "One clearly identified person owns coordination, even when several specialists or vendors are needed behind the scenes."
+              "body": "One named person owns coordination, even when specialists or vendors work behind the scenes."
             },
             {
               "title": "Everything in your agreement, managed",
-              "body": "Within the package you choose, the work is owned end to end. You are not asked to coordinate each task."
+              "body": "Within the package you choose, the work is owned end to end."
             },
             {
               "title": "Proactive stewardship",
-              "body": "Monitoring, preventive maintenance and planned reviews, rather than waiting for something to break."
+              "body": "Planned reviews and preventive care within your package, rather than waiting for something to break."
             }
           ]
         },
         {
           "type": "responsibility",
           "image": "door",
-          "eyebrow": "The concierge experience (proposed)",
+          "eyebrow": "How it works",
           "h2": "Less coordination for you. Clear ownership of the work.",
           "intro": "When several vendors are involved, responsibility should still be easy to follow.",
           "items": [
             {
               "title": "You bring the need",
-              "body": "One relationship owner receives your request and confirms what falls within the agreement."
+              "body": "Your relationship owner confirms what your agreement covers."
             },
             {
-              "title": "We coordinate the included work",
-              "body": "Relevant specialists and vendors are coordinated, with progress and the next step explained plainly."
+              "title": "We coordinate the work",
+              "body": "Specialists and vendors are coordinated, and progress is explained plainly."
             },
             {
               "title": "You keep the decisions",
-              "body": "Your systems remain yours. Material changes, extra scope and access require the agreed approvals."
+              "body": "Your systems and assets remain yours. Changes, extra scope and access need your approval."
             }
           ],
           "link": {
             "label": "See the stewardship process",
             "href": "approach.html"
+          }
+        },
+        {
+          "type": "packages",
+          "eyebrow": "Five packages",
+          "h2": "Scoped to you, quoted per job",
+          "cols": 3,
+          "intro": "Every package is scoped to you and quoted per job. Nothing here is an offer until it is written into an agreement.",
+          "items": [
+            {
+              "name": "Essential",
+              "for": "A Sovereign Vanguard domain, purchased and transferred to you."
+            },
+            {
+              "name": "Executive",
+              "for": "A domain and website, transferred to you, with hosting and assistance hours available by agreement."
+            },
+            {
+              "name": "Sovereign",
+              "for": "Your website, hosting, email and digital presence, managed for you."
+            },
+            {
+              "name": "Vanguard",
+              "for": "Everything in Sovereign, plus one business tool managed and care for your devices."
+            },
+            {
+              "name": "Reserve",
+              "for": "A concierge technology agreement designed around you."
+            }
+          ],
+          "closing": "Bring your own: already have a domain or website? Sovereign and Vanguard can take over managing it instead.",
+          "link": {
+            "label": "Explore our services",
+            "href": "services.html"
           }
         },
         {
@@ -258,25 +318,26 @@
             },
             {
               "title": "Executives and boards",
-              "body": "Founders, owners, leadership teams and board members who need technology handled discreetly.",
+              "body": "Founders, owners and leadership teams who need technology handled discreetly.",
               "href": "who-we-serve.html#business"
             },
             {
-              "title": "Private and family offices",
-              "body": "Private clients, executive households and family offices, including multiple locations where contracted.",
-              "href": "who-we-serve.html#private"
+              "title": "Professional-service firms",
+              "body": "Practices where client confidentiality and reliable systems matter.",
+              "href": "who-we-serve.html#professional"
             },
             {
-              "title": "Trustees and governing bodies",
-              "body": "Careful handling of confidential records, devices and access, with authority verified at every step.",
-              "href": "who-we-serve.html#governance"
+              "title": "Private clients and family offices",
+              "body": "Private households and family offices, including more than one location.",
+              "href": "who-we-serve.html#private"
             }
-          ]
+          ],
+          "intro": "Across the United States."
         },
         {
           "type": "cards",
           "dark": true,
-          "eyebrow": "Service families (proposed)",
+          "eyebrow": "Service families",
           "h2": "Four disciplines, one point of contact",
           "cols": 4,
           "link": {
@@ -308,7 +369,7 @@
         },
         {
           "type": "steps",
-          "eyebrow": "How it works",
+          "eyebrow": "The client journey",
           "h2": "A clear path from first conversation to steady stewardship",
           "steps": [
             {
@@ -347,6 +408,18 @@
           }
         },
         {
+          "type": "intro",
+          "eyebrow": "Getting started",
+          "h2": "Start with a conversation",
+          "paras": [
+            "Tell us about your needs through the consultation form. We will arrange a conversation at a time that suits you; appointments are best booked at least 24 hours ahead. Urgent matters can be discussed, but scheduled time is never assumed or guaranteed."
+          ],
+          "link": {
+            "label": "Request a private consultation",
+            "href": "contact.html"
+          }
+        },
+        {
           "type": "note",
           "title": "What \"everything\" means here",
           "body": "When we say we take care of everything, we mean everything included in the agreement you choose: defined, documented and never unlimited. You keep ownership of your systems, your decisions and your approvals."
@@ -359,19 +432,19 @@
     {
       "file": "services.html",
       "title": "Services · Sovereign Vanguard",
-      "description": "Concierge, Guardian, Infrastructure and Advisory: four proposed service families and four proposed packages, each defined by a written agreement.",
+      "description": "Concierge, Guardian, Infrastructure and Advisory, delivered through five packages, each defined by a written agreement.",
       "hero": {
         "eyebrow": "Services",
         "h1": "Your technology. Our responsibility.",
-        "lede": "Four disciplines delivered through one relationship. You choose a package; your agreement defines exactly what we take care of.",
+        "lede": "Four disciplines, one relationship. You choose a package; your written agreement defines exactly what we take care of.",
         "image": "keystone"
       },
       "sections": [
         {
           "type": "families",
-          "eyebrow": "Service families (proposed)",
+          "eyebrow": "Service families",
           "h2": "What we manage",
-          "intro": "These are working service families, not yet final service lines. Every activity is subject to the scope of your package.",
+          "intro": "Every activity is subject to the scope of your package.",
           "items": [
             {
               "label": "SV · Concierge",
@@ -417,53 +490,51 @@
         },
         {
           "type": "packages",
-          "eyebrow": "Packages (proposed)",
-          "h2": "Four levels of stewardship",
-          "intro": "Each level adds scope, access, coordination or governance; every client receives the same respect. Names and inclusions are proposals. Your agreement, not this page, sets what is included, along with service hours, response times and fees.",
+          "eyebrow": "Packages",
+          "h2": "Five packages, scoped to you",
+          "intro": "Your agreement, not this page, sets what is included, along with service hours, response times and fees.",
           "items": [
             {
-              "name": "Sovereign Essential",
-              "sub": "Foundational Stewardship",
-              "for": "Businesses that need their core technology professionally managed.",
-              "list": [
-                "Managed support and monitoring",
-                "Baseline security",
-                "Routine maintenance",
-                "Defined help desk support and service reporting"
-              ]
+              "name": "Essential",
+              "for": "A Sovereign Vanguard domain, purchased and transferred to you."
             },
             {
-              "name": "Sovereign Executive",
-              "sub": "White-Glove Concierge",
-              "for": "Executives and businesses that want elevated, personal service.",
-              "list": [
-                "Everything in Essential",
-                "A designated advisor",
-                "Priority coordination",
-                "Executive device assistance and vendor management within agreed boundaries"
-              ]
+              "name": "Executive",
+              "for": "A domain and website transferred to you; hosting and up to ten hours a month of assistance by agreement; device care for up to 3 devices as an add-on."
             },
             {
-              "name": "Sovereign Private",
-              "sub": "Private Technology Office",
-              "for": "Private clients, households and family offices.",
-              "list": [
-                "Executive-level service",
-                "Contracted personal-device support",
-                "Oversight across properties or locations",
-                "Privacy assistance and personal technology planning"
-              ]
+              "name": "Sovereign",
+              "for": "Your website, hosting, email and digital presence managed; device care for up to 5 devices as an add-on."
             },
             {
-              "name": "Sovereign Vanguard Reserve",
-              "sub": "Comprehensive Private Management",
-              "for": "Complex businesses, estates, family offices, trusts and boards.",
-              "list": [
-                "A custom statement of work",
-                "Governance coordination and custom reporting",
-                "Advanced continuity planning",
-                "Tailored escalation and dedicated service management"
-              ]
+              "name": "Vanguard",
+              "for": "Everything in Sovereign, plus one business tool managed and care for up to 12 devices."
+            },
+            {
+              "name": "Reserve",
+              "for": "A concierge technology agreement designed around you."
+            }
+          ],
+          "cols": 3,
+          "closing": "Every package is quoted per job. Nothing here is an offer until it is written into an agreement."
+        },
+        {
+          "type": "cards",
+          "eyebrow": "Good to know",
+          "h2": "How packages fit around you",
+          "cols": 3,
+          "cards": [
+            {
+              "title": "Bring your own",
+              "body": "Already have a domain or website? Sovereign and Vanguard can take over managing it, usually with the first revision included at start-up."
+            },
+            {
+              "title": "Device care",
+              "body": "Full care for Windows and Mac computers; guidance and security settings for phones and tablets; other equipment by quote."
+            },
+            {
+              "title": "Assistance hours",
+              "body": "For current clients with hours in their package. Each request is logged, and the time spent is recorded and deducted from your hours."
             }
           ]
         },
@@ -504,7 +575,7 @@
       "hero": {
         "eyebrow": "Who we serve",
         "h1": "Discreet care for the people and organizations entrusted to you.",
-        "lede": "Our clients carry responsibility for businesses, families and records. We take the technology off their list, within the agreement they choose.",
+        "lede": "Our clients carry responsibility for businesses, families and records, across the United States. We take the technology off their list, within the agreement they choose.",
         "image": "door"
       },
       "sections": [
@@ -522,6 +593,20 @@
             "Plain-language reviews that are ready for decisions"
           ],
           "id": "business"
+        },
+        {
+          "type": "audience",
+          "eyebrow": "Professional services",
+          "h2": "Professional-service firms",
+          "id": "professional",
+          "paras": [
+            "Practices where client confidentiality and reliable systems matter."
+          ],
+          "list": [
+            "One accountable partner",
+            "Vendors coordinated on your behalf",
+            "Records kept carefully"
+          ]
         },
         {
           "type": "audience",
@@ -612,7 +697,7 @@
           "steps": [
             {
               "title": "Discover",
-              "body": "A discreet enquiry and a confidential first conversation. We confirm who may contract and decide."
+              "body": "Tell us about your needs through the consultation form. We arrange a confidential first conversation, ideally booked at least 24 hours ahead."
             },
             {
               "title": "Define",
@@ -644,6 +729,26 @@
           ]
         },
         {
+          "type": "cards",
+          "eyebrow": "In practice",
+          "h2": "Requests, and where AI fits",
+          "cols": 2,
+          "cards": [
+            {
+              "title": "How requests work",
+              "body": "You bring a need to your relationship owner; it is logged, confirmed against your agreement, coordinated and explained in plain language. Urgent matters can be discussed by arrangement; nothing is assumed or guaranteed."
+            },
+            {
+              "title": "How we use AI",
+              "list": [
+                "AI helps with read-only tasks such as inventory, alerts and reports.",
+                "People approve software, maintenance and restarts.",
+                "Credentials, security settings and remote sessions are handled by people only."
+              ]
+            }
+          ]
+        },
+        {
           "type": "cta"
         }
       ]
@@ -654,7 +759,7 @@
       "description": "How Sovereign Vanguard approaches protection, privacy and incidents: practices defined in each agreement, with no absolute promises.",
       "hero": {
         "eyebrow": "Security & privacy",
-        "h1": "Uncompromising protection, described honestly.",
+        "h1": "Protection, described honestly.",
         "lede": "Your agreement sets out the safeguards that apply to you. Here is how we think about them.",
         "image": "guardian"
       },
@@ -702,6 +807,26 @@
           ]
         },
         {
+          "type": "cards",
+          "eyebrow": "Transparency",
+          "h2": "AI and this website",
+          "cols": 2,
+          "cards": [
+            {
+              "title": "How we use AI",
+              "list": [
+                "AI helps with read-only tasks such as inventory, alerts and reports.",
+                "People approve software, maintenance and restarts.",
+                "Credentials, security settings and remote sessions are handled by people only."
+              ]
+            },
+            {
+              "title": "This website",
+              "body": "No cookies or advertising trackers; aggregate, cookieless visit statistics (Cloudflare Web Analytics); consultation messages reach our team only. Details are in the privacy policy."
+            }
+          ]
+        },
+        {
           "type": "two",
           "eyebrow": "Plain limits",
           "h2": "What we will not claim",
@@ -732,12 +857,13 @@
     {
       "file": "about.html",
       "title": "About · Sovereign Vanguard",
-      "description": "Sovereign Vanguard is a private technology management firm with an executive concierge experience. A Scalable Studio company.",
+      "description": "Sovereign Vanguard is a private technology management firm with an executive concierge experience. A brand of Scalable Studio LLC.",
       "hero": {
         "eyebrow": "About",
         "h1": "Quiet authority. Personal care.",
         "lede": "A private technology management firm with an executive concierge experience.",
-        "image": "door"
+        "image": "door",
+        "tagline": "Technology stewardship, personally delivered."
       },
       "sections": [
         {
@@ -774,9 +900,9 @@
         {
           "type": "intro",
           "eyebrow": "Our family",
-          "h2": "A Scalable Studio company",
+          "h2": "A brand of Scalable Studio LLC",
           "paras": [
-            "Sovereign Vanguard is part of Scalable Studio."
+            "Sovereign Vanguard is a brand of Scalable Studio LLC."
           ],
           "link": {
             "label": "Visit Scalable Studio",
@@ -823,7 +949,14 @@
             "A private client, household or family office",
             "A trust, board or governing body",
             "Something else"
-          ]
+          ],
+          "appointments": "Appointments are best booked at least 24 hours ahead. Urgent matters can be discussed by arrangement.",
+          "production": {
+            "_about": "Approved #17 wording for when the real enquiry route (#19) is wired and tested; not used while concept is true.",
+            "lede": "Tell us a little about your needs. A member of our team will reply to arrange a confidential conversation.",
+            "note": "Please do not send passwords, account numbers or sensitive records through this form.",
+            "after": "Thank you. Your message has reached our team. We will reply within [reply time, from Ann's #18 answers]."
+          }
         }
       ]
     },
@@ -844,7 +977,7 @@
               "id": "privacy",
               "h2": "Privacy",
               "paras": [
-                "This concept does not send or save form entries and uses no advertising trackers. Google Fonts is requested by your browser to display the proposed typefaces. Before launch, the final privacy notice must describe the actual enquiry provider, recipients, retention and legal operator.",
+                "This concept does not send or save form entries and uses no cookies or advertising trackers. Its typefaces are served from this website, so your browser makes no third-party font request. Before launch, the final privacy notice must describe the actual enquiry provider, recipients, retention and legal operator.",
                 "Please do not send passwords, account numbers or sensitive records through this website."
               ]
             },
@@ -886,7 +1019,7 @@
     "hero": {
       "eyebrow": "Concept artwork / cinematic v3",
       "h1": "The Lit Keystone, in a new light.",
-      "lede": "Eight graphic masters rendered from editable vector sources at 61,440 pixels on the long edge. These smaller browser versions show the same art direction: beveled stone, warm light, fine paths and reflected light. Cinematic Unreal-style appearance; Unreal Engine was not used."
+      "lede": "The approved hero is AI-generated concept art, upscaled to a 64K master; the other six graphics are rendered from editable vector sources at 61,440 pixels on the long edge. These smaller browser versions show the art direction. Cinematic Unreal-style appearance; Unreal Engine was not used."
     },
     "sections": [
       {
@@ -894,13 +1027,13 @@
         "items": [
           {
             "image": "hero",
-            "title": "The lit keystone",
-            "caption": "Desktop composition / 64K master: 61,440 x 34,560."
+            "title": "The approved hero",
+            "caption": "Concept art: AI-generated picture approved by Ken, upscaled to a 64K master (61,440 x 35,109) with Real-ESRGAN."
           },
           {
             "image": "hero-m",
-            "title": "A portrait of stewardship",
-            "caption": "Mobile composition / 64K master: 49,152 x 61,440."
+            "title": "The hero, portrait",
+            "caption": "Concept art: portrait crop of the same 64K master, centred on the arch."
           },
           {
             "image": "keystone",
