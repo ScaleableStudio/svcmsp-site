@@ -955,7 +955,26 @@
             "_about": "Approved #17 wording for when the real enquiry route (#19) is wired and tested; not used while concept is true.",
             "lede": "Tell us a little about your needs. A member of our team will reply to arrange a confidential conversation.",
             "note": "Please do not send passwords, account numbers or sensitive records through this form.",
-            "after": "Thank you. Your message has reached our team. We will reply within [reply time, from Ann's #18 answers]."
+            "after": "Thank you. Your message has reached our team. We will reply within [reply time, from Ann's #18 answers].",
+            "h2": "Send us a message",
+            "button": "Send request",
+            "sending": "Sending your message...",
+            "noScript": "This form needs JavaScript to send your message. Please turn JavaScript on and try again.",
+            "failed": "Your message could not be sent just now. Please try again in a little while.",
+            "next0": {
+              "title": "A personal reply",
+              "body": "A member of our team reads your message and replies to arrange a conversation."
+            },
+            "needsReview": [
+              "h2",
+              "button",
+              "sending",
+              "noScript",
+              "failed",
+              "next0",
+              "after (reply time)"
+            ],
+            "_needsReview": "Wording drafted by Peter-Simon 2026-12-04 for #19 (lede, note and after are Ken-approved #17). A live build refuses while this list is not empty or any text still holds a [placeholder]: Ann reviews, then empty the list."
           }
         }
       ]
@@ -1005,7 +1024,9 @@
     "noticeTitle": "Try the consultation preview",
     "notice": "This form is a demonstration. Nothing is sent or saved by this page. Use sample details only; the real enquiry route is still to be agreed.",
     "button": "Preview request",
-    "noScript": "The form preview needs JavaScript. It is disabled here and cannot send a request."
+    "noScript": "The form preview needs JavaScript. It is disabled here and cannot send a request.",
+    "endpoint": "https://forms.scalablestudio.ai/api/enquiry",
+    "_endpoint": "SV #19 (Ken 2026-11-24: to dev@scalablestudio.online). Liberty ss-forms.service, Scriptorium Projects/ScalableStudio/revamp-online/deploy (serve.js /api/enquiry, contact.json enquiry). Used only by a live build or node build.js --live-test; the concept preview never sends."
   },
   "_conceptPreviewDeployment": {
     "by": "Ken",

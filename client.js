@@ -24,7 +24,7 @@ nav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(
 mobile.addEventListener('change', () => setMenu(false));
 document.documentElement.classList.add('js');
 
-// The concept has no submission route. Register prevention before enabling any fields.
+// The concept has no submission route; a live build sends to data-endpoint (#19). Register prevention before enabling any fields.
 const form = document.getElementById('enquiry');
 if (form) {
   const error = document.getElementById('f-error');
@@ -50,9 +50,32 @@ if (form) {
       invalid[0].focus();
       return;
     }
-    status.hidden = false;
-    status.setAttribute('tabindex', '-1');
-    status.focus();
+    const show = text => {
+      if (text) status.textContent = text;
+      status.hidden = false;
+      status.setAttribute('tabindex', '-1');
+      status.focus();
+    };
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) { show(); return; } // concept preview: nothing is sent
+    // Live build (#19): send the fields to the enquiry route as JSON. Nothing is stored in the browser.
+    const button = form.querySelector('button[type="submit"]');
+    const data = Object.fromEntries(new FormData(form));
+    data.consent = form.elements.consent.checked ? 'on' : '';
+    button.disabled = true;
+    show(form.dataset.sending);
+    fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data), credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then(response => response.json().catch(() => ({})).then(body => ({ ok: response.ok && body.ok, body })))
+      .then(({ ok, body }) => {
+        if (ok) { form.reset(); show(form.dataset.sent); return; }
+        status.hidden = true;
+        error.textContent = body.error || form.dataset.failed;
+        error.hidden = false;
+        const field = body.field && form.elements[body.field];
+        if (field && field.focus) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+      })
+      .catch(() => { status.hidden = true; error.textContent = form.dataset.failed; error.hidden = false; })
+      .finally(() => { button.disabled = false; });
   });
   form.addEventListener('input', event => {
     status.hidden = true;
