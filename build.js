@@ -17,6 +17,10 @@ if (s.concept === false) {
   const holes = JSON.stringify(prod).match(/\[[^\]"]+\]/g);
   if (holes) throw new Error('Live build refused: form wording still has placeholders: ' + holes.join(' '));
   if (!s.enquiry.endpoint) throw new Error('Live build refused: no enquiry endpoint (#19).');
+  // Draft notes mark text that is not final (legal pages until #18 review, the security controls list until launch).
+  const drafts = s.pages.filter(pg => (pg.sections || []).some(x => x.draft)).map(pg => pg.file);
+  if (drafts.length) throw new Error('Live build refused: sections still marked draft on ' + drafts.join(', ') + ' (finalize the text, then remove its "draft" note).');
+  if (!/^[0-9a-f]{32}$/.test((s.analytics || {}).token || '')) throw new Error('Live build refused: set analytics.token (Cloudflare Web Analytics site token, #22).');
 }
 if (LIVE_TEST) s.concept = false;
 const noindex = s.concept || LIVE_TEST;
@@ -136,7 +140,7 @@ ${pg.sections.map(x => sections[x.type](x)).join('\n')}
 <nav aria-label="Footer"><ul>${s.nav.concat(s.footerLinks, s.concept && s.artworkReview ? [{label:'Artwork review',href:s.artworkReview.file}] : []).filter(n => n.href !== 'index.html').map(n => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join('')}</ul></nav>
 <div><p><a href="${esc(s.parent.url)}">${esc(s.parent.label)}</a></p>${s.concept ? `<p class="small">${esc(s.conceptFooter)}</p>` : ''}</div>
 </div></footer>
-<script>${script}</script>
+<script>${script}</script>${!s.concept && !LIVE_TEST && s.analytics && s.analytics.token ? `\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(s.analytics.token)}"}'></script>` : ''}
 </body>
 </html>
 `;

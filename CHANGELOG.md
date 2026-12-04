@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-04 — #19 closed; go-live gates (#23)
+
+- **#19 done:** endpoint deployed on Liberty; one real request reached dev@ (Ken confirmed arrival). Ken approved the drafted form wording, so `production.needsReview` is empty.
+- **Analytics (#22):** `site.json` `analytics.token` (Cloudflare Web Analytics, cookieless; the site token is public by design). The beacon loads only in a live build, never in the concept or `--live-test`.
+- **Live build now refuses, in this order, until:** `liveApproval` is recorded; no form text holds a bracketed placeholder (the #18 reply time); no section still carries a `draft` note (security.html controls list, legal.html until #18 review); `analytics.token` is set. Each gate was tested in a throwaway copy; with all four satisfied the build has analytics, canonical links, sitemap, open robots, no banner and the live form.
+
 ## 2026-12-04 — #19 enquiry route (Ken: "approved")
 
 - **Route:** a live build's form posts to `https://forms.scalablestudio.ai/api/enquiry` (`site.json` `enquiry.endpoint`), which emails the request to dev@scalablestudio.online (Ken's #19 decision, 2026-11-24). The endpoint lives in Scriptorium (`Projects/ScalableStudio/revamp-online/deploy`, Liberty `ss-forms.service`) and accepts only this site's addresses.
