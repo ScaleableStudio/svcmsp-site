@@ -24,10 +24,18 @@ const budget = qa.pageBudgetBytes;
   const browser = await chromium.launch({ headless: true });
   const results = []; let failures = 0;
   const fail = (msg) => { failures++; console.log('  FAIL ' + msg); };
+  // Live builds: the analytics beacon is replaced by an empty script (no test visits counted) and the enquiry endpoint
+  // is simulated (nothing is sent); tools/check-enquiry.js covers the real route.
+  const newPage = async opts => {
+    const p = await browser.newPage(opts);
+    await p.route(u => u.hostname === 'static.cloudflareinsights.com' || u.hostname === 'cloudflareinsights.com', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+    if (s.enquiry.endpoint) await p.route(s.enquiry.endpoint, r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }));
+    return p;
+  };
   try {
     for (const pg of s.pages.map(x => x.file).concat('404.html', s.concept && s.artworkReview ? [s.artworkReview.file] : [])) {
       for (const w of widths) {
-        const page = await browser.newPage({ viewport: { width: w, height: 900 } });
+        const page = await newPage({ viewport: { width: w, height: 900 } });
         const failed = [], errors = [], aborted = [], transfers = []; let bytes = 0;
         page.on('requestfailed', r => { const why = (r.failure() || {}).errorText || ''; if (/ERR_ABORTED/.test(why) && r.url().startsWith('file:') && fs.existsSync(require('url').fileURLToPath(r.url()))) aborted.push(r.url()); else failed.push(r.url() + ' ' + why); });
         page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
@@ -55,18 +63,20 @@ const budget = qa.pageBudgetBytes;
         await page.close();
       }
     }
-    // enquiry form: empty submit shows an error; a complete submit shows the concept message and sends nothing
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    const posts = []; page.on('request', r => { if (r.method() !== 'GET') posts.push(r.url()); });
+    // enquiry form: empty submit shows an error; a complete submit shows the message and sends nothing (concept) or one POST to the endpoint (live)
+    const page = await newPage({ viewport: { width: 1440, height: 900 } });
+    const posts = []; page.on('request', r => { if (r.method() === 'POST') posts.push(r.url()); });
     await page.goto(srv.url('contact.html'));
     await page.click('#enquiry button[type=submit]');
     const errShown = await page.isVisible('#f-error');
     await page.fill('#f-name', 'Test'); await page.fill('#f-email', 'test@example.com');
     await page.selectOption('#f-type', { index: 1 }); await page.fill('#f-msg', 'Test'); await page.check('#f-ok');
     await page.click('#enquiry button[type=submit]');
+    if (!s.concept) await page.waitForFunction(() => !document.querySelector('#enquiry button[type=submit]').disabled);
     const okShown = await page.isVisible('#f-status');
     console.log(`form: error on empty=${errShown}, message on complete=${okShown}, requests sent=${posts.length}`);
-    if (!errShown || !okShown || posts.length) fail('enquiry form behaviour');
+    const sentOk = s.concept ? posts.length === 0 : posts.length === 1 && posts[0] === s.enquiry.endpoint;
+    if (!errShown || !okShown || !sentOk) fail('enquiry form behaviour');
     await page.close();
     fs.writeFileSync(path.join(root, qa.report), JSON.stringify({ date: new Date().toISOString(), widths, failures, results }, null, 2) + '\n');
   } finally { await browser.close(); await srv.close(); }

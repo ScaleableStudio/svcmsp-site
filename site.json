@@ -1,7 +1,11 @@
 {
   "_about": "Everything the Sovereign Vanguard concept site says and how it looks. Edit here, then: node build.js (writes site/). Copy comes from the approved blueprint (private repo Sovereign-Vanguard-Concierge-MSP/blueprint.md) and Ken's two v1.0 blueprints in its docs/. Copy follows Ken's approved #16 homepage copy and #17 page content (private repo planning/, 2026-11-24); service families are final, safeguards stay proposed; no prices, service levels, staff, offices, certifications or clients.",
-  "concept": true,
-  "liveApproval": null,
+  "concept": false,
+  "liveApproval": {
+    "by": "Ken",
+    "date": "2026-12-04",
+    "where": "Claude Code session with Peter-Simon: \"go live\" (after merging PR #6 and creating the Cloudflare Web Analytics site)"
+  },
   "_liveApproval": "LIVE RULE (Ken 2026-11-12): concept preview with noindex until Ken, Ann or Marty explicitly says go live. Then record { by, date, where } and set concept:false; build.js refuses otherwise.",
   "host": "svcmsp.scalablestudio.online",
   "name": "Sovereign Vanguard",
@@ -1148,7 +1152,7 @@
   "analytics": {
     "_about": "Cloudflare Web Analytics, cookieless (#22, Ken 2026-11-24). Loaded only by a live build. The site token is public by design (it appears in every page), so it is kept here; Ken creates the site in Cloudflare at go-live and pastes the token. A live build refuses while it is null.",
     "provider": "cloudflare-web-analytics",
-    "token": null
+    "token": "8842754f320345569e49a520e2226e78"
   },
   "_goLiveDecisions": {
     "by": "Ken",

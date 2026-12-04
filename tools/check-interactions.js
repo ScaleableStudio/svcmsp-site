@@ -15,6 +15,13 @@ const local = href => path.join(root, 'site', decodeURIComponent(new URL(href).p
 (async () => {
   srv = await require('./serve-site').start();
   const browser = await chromium.launch();
+  // Live builds: the analytics beacon is replaced by an empty script, so test runs are never counted as visits.
+  const plainPage = browser.newPage.bind(browser);
+  browser.newPage = async opts => {
+    const p = await plainPage(opts);
+    await p.route(u => u.hostname === 'static.cloudflareinsights.com' || u.hostname === 'cloudflareinsights.com', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+    return p;
+  };
   const results = [];
   const check = (name, passed) => { results.push({ name, passed }); assert.ok(passed, name); };
   try {
@@ -62,9 +69,12 @@ const local = href => path.join(root, 'site', decodeURIComponent(new URL(href).p
     await page.goto(url('contact.html'));
     const requests = [];
     page.on('request', request => requests.push(request.url()));
-    check('Preview warning precedes inputs', await page.locator('#form-preview').evaluate(e => !!(e.compareDocumentPosition(document.querySelector('#enquiry')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    check((cfg.concept ? 'Preview warning' : 'Form introduction') + ' precedes inputs', await page.locator('#form-preview').evaluate(e => !!(e.compareDocumentPosition(document.querySelector('#enquiry')) & Node.DOCUMENT_POSITION_FOLLOWING)));
     await page.click('#enquiry button');
     check('Empty form focuses first invalid field', await page.locator('#f-name').evaluate(e => e === document.activeElement && e.getAttribute('aria-describedby').includes('f-error')));
+    check('Empty form sends nothing', requests.filter(u => !u.startsWith(srv.base)).length === 0);
+    // Live builds send for real: tools/check-enquiry.js covers sending (simulated, or --send once).
+    if (cfg.concept) {
     await page.fill('#f-name', 'Sample'); await page.fill('#f-email', 'sample@example.com');
     await page.selectOption('#f-type', { index: 1 }); await page.fill('#f-msg', 'Sample only'); await page.check('#f-ok');
     await page.click('#enquiry button');
@@ -72,6 +82,7 @@ const local = href => path.join(root, 'site', decodeURIComponent(new URL(href).p
     check('Preview sends no request and no query string', requests.length === 0 && !new URL(page.url()).search);
     await page.fill('#f-msg', 'Changed sample');
     check('Editing clears old completion message', !await page.locator('#f-status').isVisible());
+    }
     await page.close();
 
     const offline = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 900 } });
