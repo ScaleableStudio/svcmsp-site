@@ -159,6 +159,17 @@
         "w": 512,
         "h": 512,
         "alt": "The existing SV placeholder monogram in a keystone outline."
+      },
+      "ken-stanley": {
+        "master": "portrait-ken-stanley.png",
+        "widths": [
+          480,
+          800
+        ],
+        "quality": 82,
+        "w": 800,
+        "h": 876,
+        "alt": "Portrait of Ken Stanley"
       }
     }
   },
@@ -915,9 +926,43 @@
           ]
         },
         {
-          "type": "note",
-          "title": "Leadership",
-          "body": "Profiles of the people behind Sovereign Vanguard will appear here once they are confirmed. We will only ever show real people, with expertise you can verify."
+          "type": "leader",
+          "_source": "Ken approved 2026-12-08 (his hand edits); private repo reviews/2026-12-08-about-bio/about-ken-approved-2026-12-08.html",
+          "image": "ken-stanley",
+          "eyebrow": "Leadership",
+          "name": "Ken Stanley",
+          "role": "Founder, Chief Technology Officer",
+          "paras": [
+            "Ken Stanley serves as Chief Technology Officer of Sovereign Vanguard, advising small and midsize businesses on the technology that keeps their business running. Monday through Friday you will find him at the boardroom table listening first, speaking plainly and staying with a problem until it is solved.",
+            "His standards were set long before the boardroom. A United States Navy veteran, Ken served as an Aviation Mechanic (Structural and Hydraulic), on the Navy's Sea Stallion helicopters, where no step is ever a small one. He still works the way the flight line taught him: by the checklist, signed for and checked twice.",
+            "In the more than twenty years since, he has led hospital IT operations as the department chair, run daily service for business clients as a senior engineer at a managed service provider, kept banking and airline systems running in the field, and owned and operated businesses of his own.",
+            "That experience shapes what he brings to every client. Ken designs custom, carefully curated AI pipelines that take the repetitive work out of the day, and each one answers to a person: nothing is called finished until the result has been checked. Behind you as a client stands a complete curated Ai powered helpdesk and IT support department, often for about what a business would spend to add a single person to its payroll, per week.",
+            "Come the weekend, the suit gives way to a pair of thirty-year-old basketball shorts and a shirt that lost its sleeves long ago. The manners stay: a Southern gentleman's courtesy, a handshake that means something and a word that is kept."
+          ],
+          "quote": "I can see the network, the software, the data and the business, your stack, all at once. That is how I know when to let the agents do what they do and when to roll up my sleeves.",
+          "facts": [
+            {
+              "label": "Service",
+              "values": [
+                " · U.S. Navy veteran · Aviation Mechanic (Structural and Hydraulic) on Sea Stallion helicopters"
+              ]
+            },
+            {
+              "label": "Experience",
+              "values": [
+                "More than 20 years in IT, operations and business ownership"
+              ]
+            },
+            {
+              "label": "Focus",
+              "values": [
+                "· Small and midsize businesses ·",
+                "· Curated AI pipelines ·",
+                "· Concierge MSP ·",
+                "· AI powered Helpdesk and IT Support ·"
+              ]
+            }
+          ]
         },
         {
           "type": "intro",
