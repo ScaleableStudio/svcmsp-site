@@ -167,6 +167,31 @@ for (const [f, to] of [['favicon.svg', 'favicon.svg'], ['favicon-32.png', 'favic
 fs.writeFileSync(path.join(out, 'CNAME'), s.host + '\n');
 fs.writeFileSync(path.join(out, 'robots.txt'), noindex ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${baseUrl}sitemap.xml\n`);
 if (!s.concept) fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${s.pages.map(pg => `<url><loc>${baseUrl}${pg.file === 'index.html' ? '' : pg.file}</loc></url>`).join('\n')}\n</urlset>\n`);
+// Security headers for Cloudflare Pages (site/_headers) and security.txt (baseline WEB-02, OPS-04; Ken 2026-12-10).
+// The CSP allows the exact inline script and style of the built pages by sha256 hash, never 'unsafe-inline'.
+if (s.security) {
+  const sec = s.security, crypto = require('crypto');
+  const hashes = { script: new Set(), style: new Set() };
+  for (const f of fs.readdirSync(out).filter(n => n.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(out, f), 'utf8');
+    for (const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) hashes.script.add(crypto.createHash('sha256').update(m[1], 'utf8').digest('base64'));
+    for (const m of html.matchAll(/<style>([\s\S]*?)<\/style>/g)) hashes.style.add(crypto.createHash('sha256').update(m[1], 'utf8').digest('base64'));
+    if (/ style="|<script (?![^>]*\bsrc=)/.test(html)) throw new Error(`${f}: inline style attribute or script with attributes; the CSP would block it`);
+  }
+  const h = t => [...hashes[t]].map(x => `'sha256-${x}'`).join(' ');
+  const csp = [`default-src 'self'`, `script-src 'self' ${h('script')} ${sec.scriptSrc.join(' ')}`, `style-src 'self' ${h('style')}`,
+    `img-src 'self' data:`, `font-src 'self'`, `connect-src 'self' ${sec.connectSrc.join(' ')}`, `form-action 'self' ${sec.formAction.join(' ')}`,
+    `frame-ancestors 'none'`, `base-uri 'self'`, `object-src 'none'`, `upgrade-insecure-requests`].join('; ');
+  const lines = ['/*', ...Object.entries(sec.headers).map(([k, v]) => `  ${k}: ${v}`),
+    `  Strict-Transport-Security: max-age=${sec.hstsMaxAge}`,
+    `  ${sec.cspReportOnly ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy'}: ${csp}`];
+  fs.writeFileSync(path.join(out, '_headers'), lines.join('\n') + '\n');
+  const t = sec.securityTxt, exp = new Date(Date.now() + t.expiresDays * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');
+  fs.mkdirSync(path.join(out, '.well-known'), { recursive: true });
+  fs.writeFileSync(path.join(out, '.well-known', 'security.txt'),
+    `Contact: ${t.contact}\nExpires: ${exp}\nPreferred-Languages: ${t.preferredLanguages}\nCanonical: ${baseUrl}.well-known/security.txt\n`);
+}
+
 // A live page must carry no preview wording: scan the visible text of every generated page (scripts removed).
 if (!s.concept) {
   const left = [];
