@@ -1208,6 +1208,34 @@
     "provider": "cloudflare-web-analytics",
     "token": "8842754f320345569e49a520e2226e78"
   },
+  "security": {
+    "_about": "Security baseline WEB-02 and OPS-04 (Ken 2026-12-10, SV #42, option A): build.js writes site/_headers for Cloudflare Pages and site/.well-known/security.txt. The CSP lists sha256 hashes of the inline script and style it finds in the built pages, so no 'unsafe-inline'. Staged per the baseline: CSP report-only first, HSTS host-only with a short max-age; raise in later steps.",
+    "cspReportOnly": true,
+    "hstsMaxAge": 300,
+    "scriptSrc": [
+      "https://static.cloudflareinsights.com"
+    ],
+    "connectSrc": [
+      "https://forms.scalablestudio.ai",
+      "https://cloudflareinsights.com"
+    ],
+    "formAction": [
+      "https://forms.scalablestudio.ai"
+    ],
+    "headers": {
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "X-Frame-Options": "DENY",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+      "Cross-Origin-Opener-Policy": "same-origin"
+    },
+    "securityTxt": {
+      "contact": "mailto:support@scalablestudio.ai",
+      "expiresDays": 180,
+      "preferredLanguages": "en",
+      "_contact": "support@scalablestudio.ai = the monitored Scalable Studio System support mailbox (Peter-Simon reads it; Ken 2026-12-10: best and most secure choices). RFC 9116: Expires under a year; rebuild renews it."
+    }
+  },
   "_goLiveDecisions": {
     "by": "Ken",
     "date": "2026-12-04",
