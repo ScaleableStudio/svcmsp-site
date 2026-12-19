@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-12-19 — Discovery consultation form
+
+- Ken approved the design and all five recommendations ("go, approved"). /contact is now six short steps and a review: who we would serve, where you are today, what to take care of, the kind of care, timing, and how to reach you. A "Your brief" panel beside it fills in as visitors answer (hidden on narrow screens; the review step does the same job).
+- The questions live in `site.json` (form `discovery`); `build.js` renders them and `client.js` moves between steps. Required: who, domain and website today, at least one need, care style, name, email, consent. No prices or level names on the page.
+- `/api/enquiry` is unchanged (Phase A): the form still sends name, email, organization, type, consent and website, and `message` now carries every discovery answer plus the visitor's own note (capped at 1,500 characters; the whole message stays under 4,000).
+- Privacy policy: "What we collect" names the guided answers, contact preference and optional phone; effective date 19 December 2026.
+- Checks: new `tools/fill-discovery.js` walks the steps for `check.js`, `check-interactions.js` (now also branch, required-step and back checks) and `check-enquiry.js` (now also checks the composed message).
+
 ## 2026-12-19 — Primary domain sovereignvanguardcmsp.com
 
 - `site.json` `host` is now `sovereignvanguardcmsp.com` (PR #11, Ken's go). Canonical links, sitemap, robots.txt, security.txt and CNAME follow it.
