@@ -1,6 +1,6 @@
 # svcmsp-site
 
-Website for **Sovereign Vanguard Concierge MSP**, a Scalable Studio company. GitHub Pages serves **https://svcmsp.scalablestudio.online** from `main`.
+Website for **Sovereign Vanguard Concierge MSP**, a Scalable Studio company. Cloudflare Pages serves **https://sovereignvanguardcmsp.com** from `main` (GitHub Pages keeps a fallback copy); the old svcmsp.scalablestudio.online address redirects there.
 
 **Cinematic v3, 2026-11-13:** Ken requested native 64K graphic masters and concept-preview deployment, then confirmed cinematic Unreal-style appearance. This package includes the held eight-page concept, Mary's usability refinements and the new graphic family. `artwork.html` is an additional review gallery. Production go-live remains off. Open locally with `node build.js`, then `site/index.html`.
 
