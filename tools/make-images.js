@@ -17,6 +17,7 @@ sharp.cache(false);
 (async () => {
   const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1].split(',') : null;
   for (const [key, img] of Object.entries(cfg.set).filter(([k]) => !only || only.includes(k))) {
+    if (img.animation || img.supplied) continue; // these come from tools/make-animation.js and tools/make-still.js
     const master = path.join(src, img.master);
     const meta = await sharp(master).metadata();
     for (const w of img.widths) {

@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-19 — Animated key and new doorway picture
+
+- Ken asked to replace the guardian image with his animated key (svcmsp-key.gif) and the door image with his new archway picture (door.jpeg).
+- Key: the 3.8 MB GIF ships as a muted, looping 640 x 360 video (`guardian-640.webm` 124 KB, `guardian-640.mp4` 142 KB) with still WebP frames (`guardian-480/640.webp`) as poster, no-JS view and fallback. `client.js` plays it only while it is on screen and never on its own when the visitor asks for reduced motion; a "Pause animation" button stops it (WCAG 2.2.2). Made by the new `tools/make-animation.js`. Appears on the home page, the security page header and the artwork gallery.
+- Door: `door-480/800.webp` from the supplied 1,024 x 1,024 picture, made by the new `tools/make-still.js`. Alt texts and gallery captions now describe the new pictures. `tools/make-images.js` skips both.
+- Checks: `check.js` and `check-interactions.js` pass (home page 448 KB at 1440 px, under the 1.5 MB budget).
 ## 2026-12-19 — Discovery consultation form
 
 - Ken approved the design and all five recommendations ("go, approved"). /contact is now six short steps and a review: who we would serve, where you are today, what to take care of, the kind of care, timing, and how to reach you. A "Your brief" panel beside it fills in as visitors answer (hidden on narrow screens; the review step does the same job).

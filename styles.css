@@ -61,7 +61,7 @@ p{margin:0 0 1em}
 .intro-copy{max-width:800px}
 .art-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
 .art-gallery figure{margin:0;min-width:0}
-.art-gallery img{width:100%;max-height:540px;object-fit:contain;background:var(--midnight);border-radius:12px}
+.art-gallery img,.art-gallery video{width:100%;max-height:540px;object-fit:contain;background:var(--midnight);border-radius:12px}
 .art-gallery figcaption{padding-top:18px}
 .art-gallery figcaption p{font-size:15px}
 @media(max-width:760px){.art-gallery{grid-template-columns:minmax(0,1fr)}}
@@ -76,7 +76,7 @@ p{margin:0 0 1em}
 .next{font-size:14px;color:var(--mist)}
 .hero.inner{padding:clamp(56px,8vw,104px) 0 clamp(48px,6vw,80px);border-bottom:1px solid rgba(199,169,107,.3)}
 .hero.inner h1{max-width:18ch}
-.hero.inner .split-img img{max-width:360px;margin-left:auto;border-radius:12px}
+.hero.inner .split-img img,.hero.inner .split-img .anim{max-width:360px;margin-left:auto;border-radius:12px}
 /* sections */
 .band{padding:clamp(64px,9vw,120px) 0}
 .band+.band:not(.dark):not(.alt){border-top:1px solid rgba(41,61,80,.12)}
@@ -101,7 +101,13 @@ p{margin:0 0 1em}
 .split.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .split.rev .split-img{order:2}
 .hero.inner .split{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.split-img img{border-radius:12px;border:1px solid rgba(199,169,107,.35)}
+.split-img img,.split-img video{border-radius:12px;border:1px solid rgba(199,169,107,.35)}
+.anim{position:relative;display:block}
+.anim-media{display:block}
+.anim video{display:block;width:100%;height:auto}
+.anim-toggle{position:absolute;right:10px;bottom:10px;padding:6px 12px;border:1px solid rgba(199,169,107,.6);border-radius:999px;background:rgba(13,24,36,.78);color:var(--ivory);font:inherit;font-size:13px;line-height:1.2;cursor:pointer}
+.anim-toggle:hover{background:rgba(13,24,36,.92)}
+.anim .anim-toggle:focus-visible{outline:2px solid var(--champagne);outline-offset:2px}
 .split-text{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start}
 .aud+.aud{border-top:1px solid rgba(41,61,80,.12)}
 .note{border-left:2px solid var(--champagne);background:var(--ivory);padding:28px 32px;border-radius:0 12px 12px 0}
@@ -165,7 +171,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 @media (max-width:820px){
   .split,.split.rev,.split-text,.hero.inner .split{grid-template-columns:minmax(0,1fr)}
   .split.rev .split-img{order:0}
-  .split-img img{width:100%;max-width:420px}
+  .split-img img,.split-img .anim{width:100%;max-width:420px}
   .hero.inner .split-img{display:none}
 }
 /* #12 (2026-11-24): the home hero stacks the artwork below the copy from 980px down (was 760px). Between 761 and 980px

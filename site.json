@@ -107,24 +107,32 @@
         "alt": "Many fine light paths converging on a single glowing keystone."
       },
       "guardian": {
-        "master": "detail-2.png",
+        "_note": "Animated key supplied by Ken 2026-12-19 (svcmsp-key.gif, 640x360, 30 frames at 10 fps). Made by tools/make-animation.js, not make-images.js.",
+        "animation": {
+          "stillFrame": 9,
+          "stillQuality": 80,
+          "webmCrf": 36,
+          "mp4Crf": 26
+        },
         "widths": [
           480,
-          800
+          640
         ],
-        "w": 1000,
-        "h": 1000,
-        "alt": "A champagne key outline held within concentric architectural guard rings."
+        "w": 640,
+        "h": 360,
+        "alt": "An ornate brass key with a glowing blue core resting on a carved marble pedestal, with the Earth's horizon behind it."
       },
       "door": {
-        "master": "detail-3.png",
+        "_note": "Picture supplied by Ken 2026-12-19 (door.jpeg, 1024x1024). Made by tools/make-still.js, not make-images.js.",
+        "supplied": true,
         "widths": [
           480,
           800
         ],
-        "w": 1000,
-        "h": 1000,
-        "alt": "A closed door in an arched stone frame, a thin line of warm light at its edges."
+        "quality": 80,
+        "w": 1024,
+        "h": 1024,
+        "alt": "Bronze double doors in a marble archway inscribed Sovereign Vanguard and Tri-Union of Earthly Trust, a golden globe emblem and keyhole at their centre, with the Earth and stars beyond the balcony."
       },
       "og": {
         "master": "og-image.png",
@@ -1708,7 +1716,7 @@
     "hero": {
       "eyebrow": "Concept artwork / cinematic v3",
       "h1": "The Lit Keystone, in a new light.",
-      "lede": "The approved hero is AI-generated concept art, upscaled to a 64K master; the other six graphics are rendered from editable vector sources at 61,440 pixels on the long edge. These smaller browser versions show the art direction. Cinematic Unreal-style appearance; Unreal Engine was not used."
+      "lede": "The approved hero is AI-generated concept art, upscaled to a 64K master; four of the other graphics are rendered from editable vector sources at 61,440 pixels on the long edge; the key is a short looping animation and the doorway a newer illustration. These smaller browser versions show the art direction. Cinematic Unreal-style appearance; Unreal Engine was not used."
     },
     "sections": [
       {
@@ -1732,12 +1740,12 @@
           {
             "image": "guardian",
             "title": "Protective oversight",
-            "caption": "Defined access and boundaries / 64K master: 61,440 x 61,440."
+            "caption": "Defined access and boundaries / animated, 640 x 360."
           },
           {
             "image": "door",
             "title": "Discretion",
-            "caption": "A private office / 64K master: 61,440 x 61,440."
+            "caption": "A guarded entrance / 1,024 x 1,024."
           },
           {
             "image": "board",
