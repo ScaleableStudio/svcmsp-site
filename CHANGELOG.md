@@ -1,5 +1,10 @@
 # Changes
 
+## 2026-12-19 — Image URLs bypass stale caches
+
+- After PR 16 the new door picture was deployed (same bytes on main and in both deploy jobs) but Ken still saw the old one at `/img/door-480.webp`: the file name had not changed, so browsers and the CDN kept their cached copy. The key showed at once because its video files had new names.
+- `build.js` now adds a short content hash to every image URL it writes (`img/door-480.webp?v=991accaed4`, also srcset, video poster/sources and og:image), so any replaced picture is fetched fresh. File names are unchanged.
+
 ## 2026-12-19 — Animated key and new doorway picture
 
 - Ken asked to replace the guardian image with his animated key (svcmsp-key.gif) and the door image with his new archway picture (door.jpeg).

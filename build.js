@@ -55,19 +55,23 @@ const baseUrl = `https://${s.host}/`;
 const [, , vbW, vbH] = s.logo.viewBox[s.logo.variant].split(' ').map(Number);
 const markSvg = (cls, label) => `<img${cls ? ` class="${cls}"` : ''} src="logo/crest.svg" width="${vbW}" height="${vbH}" alt="${label ? esc(label) : ''}">`;
 const extension = key => img[key].format === 'jpeg' ? 'jpg' : 'webp';
-const srcset = key => img[key].widths.map(w => `img/${key}-${w}.${extension(key)} ${w}w`).join(', ');
+// Image URLs carry a short content hash (?v=) so a replaced picture with the same file name is fetched afresh
+// instead of coming from a browser or CDN cache (door image, 2026-12-19).
+const imgHash = {};
+const asset = f => `img/${f}?v=${imgHash[f] || (imgHash[f] = require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'assets/img', f))).digest('hex').slice(0, 10))}`;
+const srcset = key => img[key].widths.map(w => `${asset(`${key}-${w}.${extension(key)}`)} ${w}w`).join(', ');
 const pic = (key, sizes, cls = '', eager = false) => {
   const i = img[key], w = i.widths[i.widths.length - 1];
   if (i.animation) return anim(key, sizes, cls, eager);
-  return `<img class="${cls}" src="img/${key}-${w}.${extension(key)}" srcset="${srcset(key)}" sizes="${sizes}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+  return `<img class="${cls}" src="${asset(`${key}-${w}.${extension(key)}`)}" srcset="${srcset(key)}" sizes="${sizes}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
 };
 // Animated images (site.json animation, tools/make-animation.js): a muted looping video that client.js plays only while it
 // is on screen and only when the visitor has not asked for reduced motion; the still frame is its poster, the no-JS view
 // and the fallback for browsers without video. The pause button meets WCAG 2.2.2 (moving content can be stopped).
 const anim = (key, sizes, cls, eager) => {
   const i = img[key], w = i.widths[i.widths.length - 1];
-  const still = `<img${cls ? ` class="${cls}"` : ''} src="img/${key}-${w}.webp" srcset="${srcset(key)}" sizes="${sizes}" width="${i.w}" height="${i.h}" alt=""${eager ? '' : ' loading="lazy" decoding="async"'}>`;
-  return `<span class="anim"><span class="anim-media" role="img" aria-label="${esc(i.alt)}"><video${cls ? ` class="${cls}"` : ''} width="${i.w}" height="${i.h}" poster="img/${key}-${w}.webp" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"><source src="img/${key}-${w}.webm" type="video/webm"><source src="img/${key}-${w}.mp4" type="video/mp4">${still}</video></span><button type="button" class="anim-toggle" aria-pressed="false" hidden>Pause animation</button></span>`;
+  const still = `<img${cls ? ` class="${cls}"` : ''} src="${asset(`${key}-${w}.webp`)}" srcset="${srcset(key)}" sizes="${sizes}" width="${i.w}" height="${i.h}" alt=""${eager ? '' : ' loading="lazy" decoding="async"'}>`;
+  return `<span class="anim"><span class="anim-media" role="img" aria-label="${esc(i.alt)}"><video${cls ? ` class="${cls}"` : ''} width="${i.w}" height="${i.h}" poster="${asset(`${key}-${w}.webp`)}" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"><source src="${asset(`${key}-${w}.webm`)}" type="video/webm"><source src="${asset(`${key}-${w}.mp4`)}" type="video/mp4">${still}</video></span><button type="button" class="anim-toggle" aria-pressed="false" hidden>Pause animation</button></span>`;
 };
 const btn = (l, h, cls = 'btn') => `<a class="${cls}" href="${esc(h)}">${esc(l)}</a>`;
 const textLink = l => l ? `<p class="more"><a href="${esc(l.href)}">${esc(l.label)} <span aria-hidden="true">→</span></a></p>` : '';
@@ -177,7 +181,7 @@ const page = pg => {
 <meta name="description" content="${esc(pg.description)}">
 ${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : `<link rel="canonical" href="${baseUrl}${isHome ? '' : pg.file}">\n`}<meta name="theme-color" content="${p.midnight}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(s.name)}"><meta property="og:title" content="${esc(pg.title)}"><meta property="og:description" content="${esc(pg.description)}">
-<meta property="og:image" content="${baseUrl}img/og-1200.jpg"><meta property="og:image:alt" content="${esc(img.og.alt)}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${baseUrl}${asset('og-1200.jpg')}"><meta property="og:image:alt" content="${esc(img.og.alt)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/${s.fonts.files[0].file}" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>${fontFaces}${css}</style>
