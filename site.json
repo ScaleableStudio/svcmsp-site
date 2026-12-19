@@ -7,7 +7,7 @@
     "where": "Claude Code session with Peter-Simon: \"go live\" (after merging PR #6 and creating the Cloudflare Web Analytics site)"
   },
   "_liveApproval": "LIVE RULE (Ken 2026-11-12): concept preview with noindex until Ken, Ann or Marty explicitly says go live. Then record { by, date, where } and set concept:false; build.js refuses otherwise.",
-  "host": "svcmsp.scalablestudio.online",
+  "host": "sovereignvanguardcmsp.com",
   "name": "Sovereign Vanguard",
   "fullName": "Sovereign Vanguard Concierge MSP",
   "descriptor": "Private Technology & Concierge Managed Services",
