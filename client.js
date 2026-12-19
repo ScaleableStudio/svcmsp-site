@@ -207,3 +207,24 @@ if (form) {
   show(0, false);
   form.querySelector('fieldset').disabled = false;
 }
+
+// Animated images (build.js anim): play only while on screen, never on their own when reduced motion is asked for.
+// The button pauses or plays; a visitor's choice holds until they change it.
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.anim').forEach(box => {
+  const video = box.querySelector('video'), toggle = box.querySelector('.anim-toggle');
+  if (!video || !toggle || typeof video.play !== 'function' || !video.canPlayType('video/mp4') && !video.canPlayType('video/webm')) return;
+  let chosen = null, visible = false;
+  const wanted = () => (chosen === null ? !calm.matches : chosen) && visible;
+  const label = playing => { toggle.textContent = playing ? 'Pause animation' : 'Play animation'; toggle.setAttribute('aria-pressed', String(!playing)); };
+  const sync = () => {
+    if (wanted()) { const p = video.play(); if (p && p.catch) p.catch(() => label(false)); } else video.pause();
+    label(chosen === null ? !calm.matches : chosen);
+  };
+  toggle.addEventListener('click', () => { chosen = !(chosen === null ? !calm.matches : chosen); sync(); });
+  if (calm.addEventListener) calm.addEventListener('change', sync);
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => { visible = entries[entries.length - 1].isIntersecting; sync(); }, { rootMargin: '200px' }).observe(box);
+  else visible = true;
+  toggle.hidden = false;
+  sync();
+});

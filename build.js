@@ -1,6 +1,6 @@
 // Builds the Sovereign Vanguard concept site from site.json into site/ (static HTML, no packages).
 // Usage: node build.js     (GitHub Actions publishes site/ to Pages; see .github/workflows/pages.yml)
-// Images: assets/img/ (made by tools/make-images.js from the vision board). Checks: tools/check.js.
+// Images: assets/img/ (made by tools/make-images.js from the vision board; animated ones by tools/make-animation.js, supplied stills by tools/make-still.js). Checks: tools/check.js.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -58,7 +58,16 @@ const extension = key => img[key].format === 'jpeg' ? 'jpg' : 'webp';
 const srcset = key => img[key].widths.map(w => `img/${key}-${w}.${extension(key)} ${w}w`).join(', ');
 const pic = (key, sizes, cls = '', eager = false) => {
   const i = img[key], w = i.widths[i.widths.length - 1];
+  if (i.animation) return anim(key, sizes, cls, eager);
   return `<img class="${cls}" src="img/${key}-${w}.${extension(key)}" srcset="${srcset(key)}" sizes="${sizes}" width="${i.w}" height="${i.h}" alt="${esc(i.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
+};
+// Animated images (site.json animation, tools/make-animation.js): a muted looping video that client.js plays only while it
+// is on screen and only when the visitor has not asked for reduced motion; the still frame is its poster, the no-JS view
+// and the fallback for browsers without video. The pause button meets WCAG 2.2.2 (moving content can be stopped).
+const anim = (key, sizes, cls, eager) => {
+  const i = img[key], w = i.widths[i.widths.length - 1];
+  const still = `<img${cls ? ` class="${cls}"` : ''} src="img/${key}-${w}.webp" srcset="${srcset(key)}" sizes="${sizes}" width="${i.w}" height="${i.h}" alt=""${eager ? '' : ' loading="lazy" decoding="async"'}>`;
+  return `<span class="anim"><span class="anim-media" role="img" aria-label="${esc(i.alt)}"><video${cls ? ` class="${cls}"` : ''} width="${i.w}" height="${i.h}" poster="img/${key}-${w}.webp" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"><source src="img/${key}-${w}.webm" type="video/webm"><source src="img/${key}-${w}.mp4" type="video/mp4">${still}</video></span><button type="button" class="anim-toggle" aria-pressed="false" hidden>Pause animation</button></span>`;
 };
 const btn = (l, h, cls = 'btn') => `<a class="${cls}" href="${esc(h)}">${esc(l)}</a>`;
 const textLink = l => l ? `<p class="more"><a href="${esc(l.href)}">${esc(l.label)} <span aria-hidden="true">→</span></a></p>` : '';
