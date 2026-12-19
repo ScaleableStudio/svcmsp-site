@@ -70,25 +70,32 @@ const local = href => path.join(root, 'site', decodeURIComponent(new URL(href).p
     const requests = [];
     page.on('request', request => requests.push(request.url()));
     check((cfg.concept ? 'Preview warning' : 'Form introduction') + ' precedes inputs', await page.locator('#form-preview').evaluate(e => !!(e.compareDocumentPosition(document.querySelector('#enquiry')) & Node.DOCUMENT_POSITION_FOLLOWING)));
-    await page.click('#enquiry button');
-    check('Empty form focuses first invalid field', await page.locator('#f-name').evaluate(e => e === document.activeElement && e.getAttribute('aria-describedby').includes('f-error')));
+    await page.click('#enquiry button[type=submit]');
+    check('Empty first step focuses its first choice', await page.locator('#enquiry input[name="type"]').first().evaluate(e => e === document.activeElement && e.getAttribute('aria-describedby').includes('f-error')));
+    check('Empty first step stays on step 1', await page.isVisible('#enquiry .step[data-step="0"]') && await page.isHidden('#enquiry .step[data-step="1"]'));
+    await page.click('#enquiry .choice:has-text("A private client, household or family office")');
+    await page.click('#enquiry button[type=submit]');
+    check('Private-client branch shows household questions only', await page.isVisible('[data-q="household"]') && await page.isHidden('[data-q="people"]'));
+    await page.click('#enquiry button[type=submit]');
+    check('Required website question blocks the next step', await page.isVisible('#enquiry .step[data-step="1"]') && await page.isVisible('[data-q="site"] .q-error'));
+    await page.click('#d-back');
+    check('Back returns to step 1 with the answer kept', await page.isChecked('#enquiry input[value="A private client, household or family office"]'));
     check('Empty form sends nothing', requests.filter(u => !u.startsWith(srv.base)).length === 0);
     // Live builds send for real: tools/check-enquiry.js covers sending (simulated, or --send once).
     if (cfg.concept) {
-    await page.fill('#f-name', 'Sample'); await page.fill('#f-email', 'sample@example.com');
-    await page.selectOption('#f-type', { index: 1 }); await page.fill('#f-msg', 'Sample only'); await page.check('#f-ok');
-    await page.click('#enquiry button');
+    await page.reload();
+    await require('./fill-discovery')(page, { name: 'Sample', email: 'sample@example.com', note: 'Sample only' });
+    await page.click('#enquiry button[type=submit]');
     check('Complete preview explicitly says nothing sent', await page.locator('#f-status').isVisible() && /Nothing was sent/.test(await page.locator('#f-status').innerText()));
     check('Preview sends no request and no query string', requests.length === 0 && !new URL(page.url()).search);
-    await page.fill('#f-msg', 'Changed sample');
-    check('Editing clears old completion message', !await page.locator('#f-status').isVisible());
     }
     await page.close();
 
     const offline = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 900 } });
     await offline.goto(url('contact.html'));
     check('No-JS navigation stays usable', await offline.isVisible('#site-nav'));
-    check('No-JS form cannot submit personal information', await offline.isDisabled('#f-name') && await offline.locator('#enquiry button').isDisabled());
+    check('No-JS form cannot submit personal information', await offline.isDisabled('#f-name') && await offline.locator('#enquiry button[type=submit]').isDisabled());
+    check('No-JS shows only the first step', await offline.isVisible('#enquiry .step[data-step="0"]') && await offline.isHidden('#f-name'));
     check('No-JS reason is visible', await offline.locator('noscript').isVisible());
     await offline.close();
     fs.writeFileSync(path.join(root, qa.regressionReport), JSON.stringify({ date: new Date().toISOString(), results }, null, 2) + '\n');

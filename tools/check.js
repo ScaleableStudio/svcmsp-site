@@ -63,14 +63,15 @@ const budget = qa.pageBudgetBytes;
         await page.close();
       }
     }
-    // enquiry form: empty submit shows an error; a complete submit shows the message and sends nothing (concept) or one POST to the endpoint (live)
+    // enquiry form (discovery steps): empty first step shows an error; walking every step and sending shows the message and sends nothing (concept) or one POST to the endpoint (live)
     const page = await newPage({ viewport: { width: 1440, height: 900 } });
     const posts = []; page.on('request', r => { if (r.method() === 'POST') posts.push(r.url()); });
     await page.goto(srv.url('contact.html'));
     await page.click('#enquiry button[type=submit]');
     const errShown = await page.isVisible('#f-error');
-    await page.fill('#f-name', 'Test'); await page.fill('#f-email', 'test@example.com');
-    await page.selectOption('#f-type', { index: 1 }); await page.fill('#f-msg', 'Test'); await page.check('#f-ok');
+    await require('./fill-discovery')(page, { note: 'Test' });
+    const reviewAxe = await page.addScriptTag({ content: axeSource }).then(() => page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(v => v.id)));
+    for (const v of reviewAxe) fail(`axe ${v} on the form review step`);
     await page.click('#enquiry button[type=submit]');
     if (!s.concept) await page.waitForFunction(() => !document.querySelector('#enquiry button[type=submit]').disabled);
     const okShown = await page.isVisible('#f-status');

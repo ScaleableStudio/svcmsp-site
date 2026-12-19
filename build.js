@@ -67,6 +67,39 @@ const ul = list => `<ul class="ticks">${list.map(x => `<li>${esc(x)}</li>`).join
 const cards = (items, cols) => `<div class="grid c${cols || items.length}">${items.map(c => `<div class="card">${c.label ? `<p class="label">${esc(c.label)}</p>` : ''}<h3>${c.href ? `<a href="${esc(c.href)}">${esc(c.title)} <span aria-hidden="true">↗</span></a>` : esc(c.title)}</h3>${c.body ? `<p>${esc(c.body)}</p>` : ''}${c.list ? ul(c.list) : ''}</div>`).join('')}</div>`;
 const draft = t => t && s.concept ? `<p class="draft">${esc(t)}</p>` : '';
 
+// ---------- discovery form pieces (site.json form.discovery) ----------
+const ICONS = {
+  building: '<path d="M4 21V5l8-3v19M12 8l8 3v10M8 9h1M8 13h1M8 17h1M15 14h2M15 18h2M2 21h20"/>',
+  person: '<circle cx="12" cy="7" r="3.5"/><path d="M5 21v-1a7 7 0 0 1 14 0v1M12 14l-1.5 3 1.5 3 1.5-3z"/>',
+  home: '<path d="M3 11l9-7 9 7M5 10v11h14V10M10 21v-6h4v6"/>',
+  scale: '<path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+  dots: '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+const icon = k => `<svg class="ico-${k}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[k]}</svg>`;
+const tick = '<span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.5 6.2l2.3 2.3L9.5 3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const optional = q => q.optional ? ' <span class="opt">(optional)</span>' : q.note ? ` <span class="opt">${esc(q.note)}</span>` : '';
+const privacyNote = t => `<p class="privacy">${icon('lock')}<span>${esc(t)}</span></p>`;
+const question = q => {
+  const opts = (q.options || []).map(o => typeof o === 'string' ? { label: o } : o);
+  const show = q.showIf ? ` data-show-q="${esc(q.showIf.q)}"${q.showIf.in ? ` data-show-in="${esc(q.showIf.in.join('|'))}"` : ''}${q.showIf.notIn ? ` data-show-not-in="${esc(q.showIf.notIn.join('|'))}"` : ''} hidden` : '';
+  const meta = `${q.short ? ` data-short="${esc(q.short)}"` : ''}${q.required ? ` data-required="${esc(q.required)}"` : ''}`;
+  const err = q.required ? `<p class="q-error" hidden>${esc(q.required)}</p>` : '';
+  const id = q.el || `f-${q.id}`;
+  if (['text', 'email', 'tel'].includes(q.kind)) return `<div class="field q" data-q="${esc(q.id)}"${meta}${show}><label for="${id}">${esc(q.label)}${optional(q)}</label><input id="${id}" name="${esc(q.id)}" type="${q.kind}"${q.autocomplete ? ` autocomplete="${esc(q.autocomplete)}"` : ''}${q.max ? ` maxlength="${q.max}"` : ''}${q.required ? ' required' : ''}>${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : ''}</div>`;
+  if (q.kind === 'textarea') return `<div class="field q" data-q="${esc(q.id)}"${meta}${show}><label for="${id}">${esc(q.label)}${optional(q)}</label><textarea id="${id}" name="${esc(q.id)}" rows="4"${q.max ? ` maxlength="${q.max}"` : ''} aria-describedby="f-privacy"></textarea><p class="hint" id="f-privacy">${esc(s.pages.flatMap(pg => pg.sections || []).find(x => x.type === 'form').production.note)}</p></div>`;
+  if (q.kind === 'consent') return `<div class="field q" data-q="${esc(q.id)}"${meta}${show}><div class="check"><input id="${id}" name="${esc(q.id)}" type="checkbox" required><label for="${id}">${esc(q.label)}</label></div>${err}</div>`;
+  const multi = q.kind === 'chips', type = multi ? 'checkbox' : 'radio';
+  const items = opts.map(o => {
+    if (q.kind === 'cards' || q.kind === 'choice') return `<label class="choice${o.icon ? ' icon' : ''}"><input type="radio" name="${esc(q.id)}" value="${esc(o.label)}">${o.icon ? `<span class="cico">${icon(o.icon)}</span>` : '<span class="dot" aria-hidden="true"></span>'}<span><span class="t">${esc(o.label)}</span>${o.desc ? `<span class="d">${esc(o.desc)}</span>` : ''}</span>${o.icon ? '<span class="dot" aria-hidden="true"></span>' : ''}</label>`;
+    return `<label class="chip"><input type="${type}" name="${esc(q.id)}" value="${esc(o.label)}">${tick}${esc(o.label)}</label>`;
+  }).join('');
+  const wrap = q.kind === 'cards' || q.kind === 'choice' ? `<div class="choices${q.kind === 'cards' || q.large ? ' one' : ''}${q.large ? ' large' : ''}">${items}</div>` : `<div class="chips${q.kind === 'seg' ? ' seg' : ''}">${items}</div>`;
+  return `<fieldset class="q" data-q="${esc(q.id)}" data-kind="${q.kind}"${meta}${show}><legend${q.hideLabel ? ' class="sr-only"' : ''}>${esc(q.label)}${optional(q)}</legend>${wrap}${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : ''}${err}</fieldset>`;
+};
+
 const sections = {
   intro: x => `<section class="band"><div class="wrap"><div class="intro-copy">${head(x.eyebrow, x.h2)}${x.paras.map(t => `<p class="lead">${esc(t)}</p>`).join('')}</div>${x.cards ? cards(x.cards) : ''}${textLink(x.link)}</div></section>`,
   responsibility: x => `<section class="band alt"><div class="wrap split experience"><div class="split-img">${pic(x.image, '(max-width: 820px) 90vw, 440px')}</div><div>${head(x.eyebrow, x.h2, x.intro)}<dl class="responsibilities">${x.items.map(i => `<div><dt>${esc(i.title)}</dt><dd>${esc(i.body)}</dd></div>`).join('')}</dl>${textLink(x.link)}</div></div></section>`,
@@ -82,25 +115,30 @@ const sections = {
   audience: x => `<section class="band aud"${x.id ? ` id="${esc(x.id)}"` : ''}><div class="wrap split-text"><div>${head(x.eyebrow, x.h2)}${x.paras.map(t => `<p>${esc(t)}</p>`).join('')}</div><div class="card">${ul(x.list)}</div></div></section>`,
   values: x => `<section class="band dark"><div class="wrap">${head(x.eyebrow, x.h2)}<ul class="values">${x.list.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div></section>`,
   cta: () => `<section class="band dark cta-band"><div class="wrap narrow center">${markSvg('cta-mark')}<h2>A private conversation is the first step.</h2><p class="lead">Tell us what you are responsible for. We will listen, and if we can serve you well, we will say exactly how.</p><p>${btn(s.cta.label, s.cta.href, 'btn btn-light')}</p><p class="next">A short, confidential conversation about your needs. No obligation.</p></div></section>`,
-  // Concept: a disclosed demonstration that sends nothing. Live (#19): the same form posts to s.enquiry.endpoint.
-  form: x => { const live = !s.concept, pr = x.production, next = live && pr.next0 ? [pr.next0, ...x.next.slice(1)] : x.next;
-    return `<section class="band"><div class="wrap split-text form-wrap"><div><h2>${esc(live ? pr.h2 : x.h2)}</h2>
+  // Discovery form (Ken approved 2026-12-19): the questions live in site.json form.discovery. Each step is a fieldset;
+  // without JavaScript the fieldset stays disabled and only the first step shows. Live (#19) it posts to s.enquiry.endpoint.
+  form: x => { const live = !s.concept, pr = x.production, d = x.discovery, next = live && pr.next0 ? [pr.next0, ...x.next.slice(1)] : x.next;
+    const total = d.steps.length;
+    const steps = d.steps.map((st, i) => `<fieldset class="step" data-step="${i}" data-name="${esc(st.name)}" data-brief="${esc(st.brief)}"${i ? ' hidden' : ''}><legend class="sr-only">Step ${i + 1} of ${total}: ${esc(st.name)}</legend>
+<p class="step-num">${esc(st.numeral)} · ${esc(st.name)}</p><h3 class="step-title" tabindex="-1">${esc(st.h)}</h3><p class="step-sub">${esc(st.sub)}</p>
+${st.questions.map(question).join('\n')}${st.privacy ? privacyNote(d.privacyNote) : ''}</fieldset>`).join('\n');
+    return `<section class="band discovery-band"><div class="wrap discovery"><div><h2>${esc(live ? pr.h2 : x.h2)}</h2>
 ${live ? `<p class="lead" id="form-preview">${esc(pr.lede)}</p>` : `<aside class="preview-notice" id="form-preview"><h3>${esc(s.enquiry.noticeTitle)}</h3><p>${esc(s.enquiry.notice)}</p></aside>`}
 <noscript><p class="draft">${esc(live ? pr.noScript : s.enquiry.noScript)}</p></noscript>
-<form id="enquiry" class="enquiry" novalidate aria-describedby="form-preview"${live ? ` data-endpoint="${esc(s.enquiry.endpoint)}" data-sending="${esc(pr.sending)}" data-sent="${esc(pr.after)}" data-failed="${esc(pr.failed)}"` : ''}>
-<fieldset disabled><legend class="sr-only">${esc(live ? pr.h2 : x.h2)}</legend>
-<div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-<div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-<div class="field"><label for="f-org">Organization or office <span class="opt">(optional)</span></label><input id="f-org" name="organization" type="text" autocomplete="organization"></div>
-<div class="field"><label for="f-type">I am enquiring for</label><select id="f-type" name="type" required><option value="">Choose one</option>${x.options.map(o => `<option>${esc(o)}</option>`).join('')}</select></div>
-<div class="field"><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" rows="5" required maxlength="4000" aria-describedby="f-privacy"></textarea><p class="hint" id="f-privacy">${esc(live ? pr.note : x.privacy)}</p></div>
-<div class="field check"><input id="f-ok" name="consent" type="checkbox" required><label for="f-ok">I agree to be contacted about this enquiry.</label></div>
-${live ? '<div class="trap" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>\n' : ''}<p class="error" id="f-error" role="alert" hidden></p>
-<button class="btn btn-dark" type="submit">${esc(live ? pr.button : s.enquiry.button)}</button>
-<p class="status" id="f-status" role="status" hidden>${esc(s.concept ? x.conceptMessage : '')}</p>
+<form id="enquiry" class="enquiry dcard" novalidate aria-describedby="form-preview"${live ? ` data-endpoint="${esc(s.enquiry.endpoint)}" data-sending="${esc(pr.sending)}" data-sent="${esc(pr.after)}" data-failed="${esc(pr.failed)}"` : ''} data-step-error="${esc(d.stepError)}" data-contact-error="${esc(d.contactError)}" data-continue="${esc(d.continue)}" data-send-label="${esc(live ? pr.button : s.enquiry.button)}" data-review="${esc(d.review)}" data-times="${esc(d.times.join('|'))}">
+<fieldset class="dshell" disabled><legend class="sr-only">${esc(live ? pr.h2 : x.h2)}</legend>
+<div class="dtop"><p class="dmeta"><strong id="d-progress">Step 1 of ${total}</strong> <span id="d-name">${esc(d.steps[0].name)}</span></p><ol class="rail" aria-hidden="true">${d.steps.map(() => '<li></li>').join('')}</ol></div>
+<div class="dbody">
+<p class="error" id="f-error" role="alert" hidden></p>
+${steps}
+<fieldset class="step" data-step="${total}" data-name="Review" hidden><legend class="sr-only">Review your request</legend><p class="step-num">Review</p><h3 class="step-title" tabindex="-1">${esc(d.reviewTitle)}</h3><p class="step-sub">${esc(d.reviewSub)}</p><dl class="review" id="d-review"></dl></fieldset>
+${live ? '<div class="trap" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>\n' : ''}<div class="status thanks" id="f-status" role="status" tabindex="-1" hidden><span class="seal" aria-hidden="true">${icon('check')}</span><p id="f-status-text">${esc(s.concept ? x.conceptMessage : '')}</p></div>
+</div>
+<div class="dactions" id="d-actions"><button type="button" class="btn btn-ghost" id="d-back" hidden>${esc(d.back)}</button><span class="grow"></span><span class="dtime" id="d-time">${esc(d.times[0])}</span><button class="btn btn-dark" type="submit"><span id="d-next">${esc(d.continue)}</span> ${icon('arrow')}</button></div>
 </fieldset>
 </form></div>
-<aside><h2 class="h3">What happens next</h2><ol class="next-steps">${next.map(n => `<li><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></li>`).join('')}</ol>${x.appointments ? `<p class="small">${esc(x.appointments)}</p>` : ''}</aside></div></section>`; },
+<aside class="daside"><div class="brief"><h2 class="h3">${esc(d.briefTitle)}</h2><p class="bsub">${esc(d.briefSub)}</p><ol class="brief-list" id="d-brief">${d.steps.map((st, i) => `<li data-b="${i}"><span class="m" aria-hidden="true">${esc(st.numeral)}</span><span><b>${esc(st.brief)}</b><span class="e">${i === 4 ? 'Optional' : 'Not yet chosen'}</span></span></li>`).join('')}</ol></div>
+<h2 class="h3">What happens next</h2><ol class="next-steps">${next.map(n => `<li><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></li>`).join('')}</ol>${x.appointments ? `<p class="small">${esc(x.appointments)}</p>` : ''}</aside></div></section>`; },
   legal: x => `<section class="band"><div class="wrap narrow">${draft(x.draft)}${x.parts.map(pt => `<div class="legal" id="${pt.id}"><h2>${esc(pt.h2)}</h2>${pt.paras.map(t => `<p>${esc(t)}</p>`).join('')}</div>`).join('')}</div></section>`
   ,gallery: x => `<section class="band"><div class="wrap"><div class="art-gallery">${x.items.map(i => `<figure>${pic(i.image, '(max-width: 760px) 90vw, 550px')}<figcaption><h2 class="h3">${esc(i.title)}</h2><p>${esc(i.caption)}</p></figcaption></figure>`).join('')}</div></div></section>`
 };
