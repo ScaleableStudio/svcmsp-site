@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-12-19 — Primary domain sovereignvanguardcmsp.com
+
+- `site.json` `host` is now `sovereignvanguardcmsp.com` (PR #11, Ken's go). Canonical links, sitemap, robots.txt, security.txt and CNAME follow it.
+- New `functions/_middleware.js`: the Cloudflare Pages copy answers any request on the old address `svcmsp.scalablestudio.online` with a 301 to the same path on the .com. Keep its `PRIMARY` in step with `host`.
+- .org, .online and www are forwarded by Cloudflare redirect rules on those zones, not by this repository.
+
 ## 2026-12-04 — Lion crest replaces the placeholder mark (#10)
 
 - The header, footer and call-to-action now show the SV crest (concept, SV PR #36) instead of the placeholder keystone mark. Favicons are new: SVG, a 32 px PNG and a 180 px Apple touch icon.
