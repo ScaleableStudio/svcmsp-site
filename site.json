@@ -234,43 +234,56 @@
     {
       "file": "index.html",
       "title": "Sovereign Vanguard · Private Technology & Concierge Managed Services",
-      "description": "Private technology management with an executive concierge experience, for businesses, executives and private clients across the United States. One relationship. Defined responsibility.",
+      "description": "Private technology management with an executive concierge experience. We sell outcomes, not tickets: your website, email, devices and accounts looked after through one accountable relationship, across the United States.",
       "hero": {
         "type": "home",
         "eyebrow": "Private Technology & Concierge Managed Services",
-        "h1": "Technology managed with authority. Service delivered with care.",
-        "lede": "One accountable relationship for your business, executive or private-office technology. We manage everything included in your agreement. You keep ownership and every decision.",
+        "h1": "Your technology, taken care of. Your decisions, still yours.",
+        "lede": "We sell outcomes, not tickets: your website, email, devices and accounts looked after through one accountable relationship, with every decision left to you.",
         "secondary": {
           "label": "Explore our approach",
           "href": "approach.html"
         },
-        "next": "Start with your needs. Agree the scope before any work begins.",
+        "next": "Start with the outcome you want. Agree the scope before any work begins.",
         "headlineLines": [
-          "Technology managed with authority.",
-          "Service delivered with care."
+          "Your technology, taken care of.",
+          "Your decisions, still yours."
         ],
         "caption": "Concept art."
       },
       "sections": [
         {
           "type": "intro",
-          "eyebrow": "The promise",
-          "h2": "One relationship. Defined responsibility. Exceptional care.",
+          "eyebrow": "What you get",
+          "h2": "We sell outcomes, not tickets.",
           "paras": [
-            "You should not have to manage the people who manage your technology. One relationship owner coordinates the work in your agreement, keeps you informed and brings every decision back to you."
+            "You are not buying hours of effort or a list of tools. You are buying results you can see, defined in your agreement, with one relationship accountable for the work that delivers them."
           ],
+          "cols": 3,
           "cards": [
             {
-              "title": "A single accountable relationship",
-              "body": "One named person owns coordination, even when specialists or vendors work behind the scenes."
+              "title": "Your name and website are yours",
+              "body": "Your web address and website are bought, built or taken over in your name, and they stay yours if you ever leave."
             },
             {
-              "title": "Everything in your agreement, managed",
-              "body": "Within the package you choose, the work is owned end to end."
+              "title": "Your front door stays current",
+              "body": "Website, hosting, professional email and online presence kept up to date and looked after, month to month."
             },
             {
-              "title": "Proactive stewardship",
-              "body": "Planned reviews and preventive care within your package, rather than waiting for something to break."
+              "title": "Your devices and accounts are cared for",
+              "body": "Computers maintained and secured, phones and tablets set up safely, and passwords and access handled with care."
+            },
+            {
+              "title": "Help comes through one relationship",
+              "body": "One accountable relationship and a clear route for help, so you are not left chasing vendors or an anonymous queue."
+            },
+            {
+              "title": "Recovery is planned in advance",
+              "body": "Backups and a recovery plan agreed up front, so you know what happens if a laptop is lost or an update goes wrong."
+            },
+            {
+              "title": "Decisions come back to you",
+              "body": "Plain-language reviews and your approval before any material change. Your time goes to your work, not your technology."
             }
           ]
         },
@@ -297,40 +310,6 @@
           "link": {
             "label": "See the stewardship process",
             "href": "approach.html"
-          }
-        },
-        {
-          "type": "packages",
-          "eyebrow": "Five packages",
-          "h2": "Scoped to you, quoted per job",
-          "cols": 3,
-          "intro": "Every package is scoped to you and quoted per job. Nothing here is an offer until it is written into an agreement.",
-          "items": [
-            {
-              "name": "Essential",
-              "for": "A Sovereign Vanguard domain, purchased and transferred to you."
-            },
-            {
-              "name": "Executive",
-              "for": "A domain and website, transferred to you, with hosting and assistance hours available by agreement."
-            },
-            {
-              "name": "Sovereign",
-              "for": "Your website, hosting, email and digital presence, managed for you."
-            },
-            {
-              "name": "Vanguard",
-              "for": "Everything in Sovereign, plus one business tool managed and care for your devices."
-            },
-            {
-              "name": "Reserve",
-              "for": "A concierge technology agreement designed around you."
-            }
-          ],
-          "closing": "Bring your own: already have a domain or website? Sovereign and Vanguard can take over managing it instead.",
-          "link": {
-            "label": "Explore our services",
-            "href": "services.html"
           }
         },
         {
@@ -370,7 +349,7 @@
           "type": "cards",
           "dark": true,
           "eyebrow": "Service families",
-          "h2": "Four disciplines, one point of contact",
+          "h2": "Four disciplines behind every outcome",
           "cols": 4,
           "link": {
             "label": "Explore our services",
@@ -410,7 +389,7 @@
             },
             {
               "title": "Define",
-              "body": "What is included, excluded and conditional, written down before work begins."
+              "body": "The outcomes you want, and what is included, excluded and conditional, written down before work begins."
             },
             {
               "title": "Onboard",
@@ -422,7 +401,7 @@
             },
             {
               "title": "Review",
-              "body": "Regular reviews in plain language; scope adjusted only by written agreement."
+              "body": "Regular reviews of results in plain language; scope adjusted only by written agreement."
             }
           ]
         },
@@ -453,8 +432,8 @@
         },
         {
           "type": "note",
-          "title": "What \"everything\" means here",
-          "body": "When we say we take care of everything, we mean everything included in the agreement you choose: defined, documented and never unlimited. You keep ownership of your systems, your decisions and your approvals."
+          "title": "What \"outcome\" means here",
+          "body": "An outcome is a result we take responsibility for, defined in the agreement you choose: documented, scoped and never unlimited. We do not promise that nothing will ever go wrong. We promise to own the work, keep you informed and bring every decision back to you. You keep ownership of your systems, your decisions and your approvals."
         },
         {
           "type": "cta"
@@ -464,19 +443,19 @@
     {
       "file": "services.html",
       "title": "Services · Sovereign Vanguard",
-      "description": "Concierge, Guardian, Infrastructure and Advisory, delivered through five packages, each defined by a written agreement.",
+      "description": "Outcomes, not tickets: Concierge, Guardian, Infrastructure and Advisory, delivered through six levels of care, each defined by a written agreement.",
       "hero": {
         "eyebrow": "Services",
         "h1": "Your technology. Our responsibility.",
-        "lede": "Four disciplines, one relationship. You choose a package; your written agreement defines exactly what we take care of.",
+        "lede": "Tell us the outcome you need. Four disciplines stand behind it, and your written agreement defines exactly what we take care of.",
         "image": "keystone"
       },
       "sections": [
         {
           "type": "families",
           "eyebrow": "Service families",
-          "h2": "What we manage",
-          "intro": "Every activity is subject to the scope of your package.",
+          "h2": "What you get, and how we deliver it",
+          "intro": "Each discipline starts with the result you receive. Every activity is subject to the scope of your agreement.",
           "items": [
             {
               "label": "SV · Concierge",
@@ -486,7 +465,8 @@
                 "Executive technology assistance",
                 "Vendor coordination",
                 "Service communication you can read in a minute"
-              ]
+              ],
+              "body": "You deal with one relationship, not a crowd of vendors."
             },
             {
               "label": "SV · Guardian",
@@ -496,7 +476,8 @@
                 "Identity and access practices",
                 "Monitoring and incident coordination",
                 "Backup and recovery planning"
-              ]
+              ],
+              "body": "Your accounts and data are protected with care, and recovery is planned before it is needed."
             },
             {
               "label": "SV · Infrastructure",
@@ -506,7 +487,8 @@
                 "Networks and cloud environments",
                 "Systems maintenance and patching",
                 "Inventory and lifecycle management"
-              ]
+              ],
+              "body": "Your computers, network and cloud services are kept maintained and up to date."
             },
             {
               "label": "SV · Advisory",
@@ -516,35 +498,40 @@
                 "Procurement advice",
                 "Executive briefings and budgeting input",
                 "Governance support"
-              ]
+              ],
+              "body": "Technology decisions are made with a clear plan and a sensible budget."
             }
           ]
         },
         {
           "type": "packages",
-          "eyebrow": "Packages",
-          "h2": "Five packages, scoped to you",
+          "eyebrow": "Levels of care",
+          "h2": "Six levels, each defined by outcome",
           "intro": "Your agreement, not this page, sets what is included, along with service hours, response times and fees.",
           "items": [
             {
               "name": "Essential",
-              "for": "A Sovereign Vanguard domain, purchased and transferred to you."
+              "for": "A web address chosen, bought and put in your name."
+            },
+            {
+              "name": "Basics",
+              "for": "A web address and a website, built and handed over to you."
             },
             {
               "name": "Executive",
-              "for": "A domain and website transferred to you; hosting and up to ten hours a month of assistance by agreement; device care for up to 3 devices as an add-on."
+              "for": "Your address and website, hosted and handed over ready to run, with migration help included and more hours available by agreement; device care for up to 3 devices as an add-on."
             },
             {
               "name": "Sovereign",
-              "for": "Your website, hosting, email and digital presence managed; device care for up to 5 devices as an add-on."
+              "for": "Your website, hosting, email and online presence looked after month to month, with help desk support; device care for up to 5 devices as an add-on."
             },
             {
               "name": "Vanguard",
-              "for": "Everything in Sovereign, plus one business tool managed and care for up to 12 devices."
+              "for": "Everything in Sovereign, plus one business tool run for you and care for up to 12 devices."
             },
             {
               "name": "Reserve",
-              "for": "A concierge technology agreement designed around you."
+              "for": "A concierge relationship designed around you, with a person you reach directly."
             }
           ],
           "cols": 3,
@@ -1605,7 +1592,7 @@
         "hero": {
           "eyebrow": "Contact",
           "h1": "Request a private consultation.",
-          "lede": "A private conversation is the first step."
+          "lede": "Tell us the outcome you want. A private conversation is the first step."
         }
       }
     },

@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-21 — "We sell outcomes" copy (draft, awaiting Ken's OK)
+
+- Ken asked for the site to take the stance "We sell outcomes". Home hero, intro, note, step text and the closing band now lead with results the service delivers (each traced to SCOPE-01 / the service levels), with the stance stated in the lede and the intro heading ("We sell outcomes, not tickets.").
+- The "everything" note becomes "What \"outcome\" means here": a result we take responsibility for, scoped and never unlimited, with no promise that nothing goes wrong.
+- The homepage package grid is removed; Services shows six levels of care (Basics added per PRICE-01) with outcome-phrased lines and no prices. Executive no longer claims "up to ten hours a month" (SCOPE-01: 2 migration hours plus optional blocks).
+- Services families gain a one-line outcome each; contact hero lede and meta descriptions updated. `build.js`: intro cards accept `cols`; CTA band line reworded. Ken's bio and the discovery form are unchanged.
+
 ## 2026-12-19 — Image URLs bypass stale caches
 
 - After PR 16 the new door picture was deployed (same bytes on main and in both deploy jobs) but Ken still saw the old one at `/img/door-480.webp`: the file name had not changed, so browsers and the CDN kept their cached copy. The key showed at once because its video files had new names.
