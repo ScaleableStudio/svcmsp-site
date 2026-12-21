@@ -114,7 +114,7 @@ const question = q => {
 };
 
 const sections = {
-  intro: x => `<section class="band"><div class="wrap"><div class="intro-copy">${head(x.eyebrow, x.h2)}${x.paras.map(t => `<p class="lead">${esc(t)}</p>`).join('')}</div>${x.cards ? cards(x.cards) : ''}${textLink(x.link)}</div></section>`,
+  intro: x => `<section class="band"><div class="wrap"><div class="intro-copy">${head(x.eyebrow, x.h2)}${x.paras.map(t => `<p class="lead">${esc(t)}</p>`).join('')}</div>${x.cards ? cards(x.cards, x.cols) : ''}${textLink(x.link)}</div></section>`,
   responsibility: x => `<section class="band alt"><div class="wrap split experience"><div class="split-img">${pic(x.image, '(max-width: 820px) 90vw, 440px')}</div><div>${head(x.eyebrow, x.h2, x.intro)}<dl class="responsibilities">${x.items.map(i => `<div><dt>${esc(i.title)}</dt><dd>${esc(i.body)}</dd></div>`).join('')}</dl>${textLink(x.link)}</div></div></section>`,
   cards: x => `<section class="band${x.dark ? ' dark' : ''}"><div class="wrap">${head(x.eyebrow, x.h2, x.intro)}${draft(x.draft)}${cards(x.cards, x.cols)}${textLink(x.link)}</div></section>`,
   families: x => `<section class="band"><div class="wrap">${head(x.eyebrow, x.h2, x.intro)}${cards(x.items, 2)}</div></section>`,
@@ -127,7 +127,7 @@ const sections = {
   two: x => `<section class="band"><div class="wrap">${head(x.eyebrow, x.h2)}<div class="grid c2">${x.cols.map(c => `<div class="card"><h3>${esc(c.title)}</h3>${ul(c.list)}</div>`).join('')}</div></div></section>`,
   audience: x => `<section class="band aud"${x.id ? ` id="${esc(x.id)}"` : ''}><div class="wrap split-text"><div>${head(x.eyebrow, x.h2)}${x.paras.map(t => `<p>${esc(t)}</p>`).join('')}</div><div class="card">${ul(x.list)}</div></div></section>`,
   values: x => `<section class="band dark"><div class="wrap">${head(x.eyebrow, x.h2)}<ul class="values">${x.list.map(v => `<li>${esc(v)}</li>`).join('')}</ul></div></section>`,
-  cta: () => `<section class="band dark cta-band"><div class="wrap narrow center">${markSvg('cta-mark')}<h2>A private conversation is the first step.</h2><p class="lead">Tell us what you are responsible for. We will listen, and if we can serve you well, we will say exactly how.</p><p>${btn(s.cta.label, s.cta.href, 'btn btn-light')}</p><p class="next">A short, confidential conversation about your needs. No obligation.</p></div></section>`,
+  cta: () => `<section class="band dark cta-band"><div class="wrap narrow center">${markSvg('cta-mark')}<h2>A private conversation is the first step.</h2><p class="lead">Tell us the outcome you want. We will listen, and if we can deliver it well, we will say exactly how.</p><p>${btn(s.cta.label, s.cta.href, 'btn btn-light')}</p><p class="next">A short, confidential conversation about your needs. No obligation.</p></div></section>`,
   // Discovery form (Ken approved 2026-12-19): the questions live in site.json form.discovery. Each step is a fieldset;
   // without JavaScript the fieldset stays disabled and only the first step shows. Live (#19) it posts to s.enquiry.endpoint.
   form: x => { const live = !s.concept, pr = x.production, d = x.discovery, next = live && pr.next0 ? [pr.next0, ...x.next.slice(1)] : x.next;
