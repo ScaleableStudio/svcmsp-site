@@ -1759,9 +1759,9 @@
     "token": "8842754f320345569e49a520e2226e78"
   },
   "security": {
-    "_about": "Security baseline WEB-02 and OPS-04 (Ken 2026-12-10, SV #42, option A): build.js writes site/_headers for Cloudflare Pages and site/.well-known/security.txt. The CSP lists sha256 hashes of the inline script and style it finds in the built pages, so no 'unsafe-inline'. Staged per the baseline: CSP report-only first, HSTS host-only with a short max-age; raise in later steps.",
-    "cspReportOnly": true,
-    "hstsMaxAge": 300,
+    "_about": "Security baseline WEB-02 and OPS-04 (Ken 2026-12-10, SV #42, option A): build.js writes site/_headers for Cloudflare Pages and site/.well-known/security.txt. The CSP lists sha256 hashes of the inline script and style it finds in the built pages, so no 'unsafe-inline'. Staged per the baseline: CSP report-only first, HSTS host-only with a short max-age; raise in later steps. Stage 2 (Ken 2026-12-21): CSP enforced after a browser test of all 9 pages + the form endpoint showed no violations; HSTS 86400 s, still host-only. Next: HSTS 31536000 after a quiet week.",
+    "cspReportOnly": false,
+    "hstsMaxAge": 86400,
     "scriptSrc": [
       "https://static.cloudflareinsights.com"
     ],
