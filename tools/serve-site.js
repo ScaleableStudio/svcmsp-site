@@ -7,7 +7,7 @@ const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 exports.start = () => new Promise((resolve, reject) => {
   const server = http.createServer((req, res) => {
     const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '') || 'index.html';
-    const file = path.resolve(site, rel);
+    const file = path.resolve(site, path.extname(rel) ? rel : rel + '.html'); // /services serves services.html, as on Cloudflare Pages
     if (!file.startsWith(site + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
       res.writeHead(404, { 'content-type': types['.html'] }); return res.end(fs.readFileSync(path.join(site, '404.html')));
     }

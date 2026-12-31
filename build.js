@@ -49,6 +49,11 @@ for (const f of s.fonts.files.map(x => x.file).concat(s.fonts.licences)) {
 }
 const fontFaces = s.fonts.files.map(x => `@font-face{font-family:'${x.family}';font-weight:${x.weight};font-style:normal;font-display:swap;src:url(fonts/${x.file}) format('woff2')}`).join('');
 const baseUrl = `https://${s.host}/`;
+// Public addresses have no .html (Ken 2026-12-30): Cloudflare Pages answers /services.html with a 308 to /services, so the
+// sitemap, canonical tags and links must all name /services or Google is sent in a circle. Files keep their .html names,
+// and site.json keeps naming files; only what the pages say changes.
+const address = file => (file === 'index.html' ? '' : file.replace(/\.html$/, ''));
+const cleanLinks = html => html.replace(/ href="([a-z0-9-]+\.html)(#[^"]*)?"/g, (m, file, hash) => ` href="/${address(file)}${hash || ''}"`);
 
 // ---------- pieces ----------
 // SV crest (#10 concept, SV PR #36): assets/logo/crest.svg from tools/import-logo.js; variant in site.json logo.
@@ -172,14 +177,14 @@ const script = fs.readFileSync(path.join(__dirname, 'client.js'), 'utf8');
 const page = pg => {
   const isHome = pg.file === 'index.html';
   const navHtml = s.nav.map(n => `<li><a href="${n.href}"${n.href === pg.file ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`).join('');
-  return `<!doctype html>
+  return cleanLinks(`<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(pg.title)}</title>
 <meta name="description" content="${esc(pg.description)}">
-${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : `<link rel="canonical" href="${baseUrl}${isHome ? '' : pg.file}">\n`}<meta name="theme-color" content="${p.midnight}">
+${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : `<link rel="canonical" href="${baseUrl}${address(pg.file)}">\n`}<meta name="theme-color" content="${p.midnight}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(s.name)}"><meta property="og:title" content="${esc(pg.title)}"><meta property="og:description" content="${esc(pg.description)}">
 <meta property="og:image" content="${baseUrl}${asset('og-1200.jpg')}"><meta property="og:image:alt" content="${esc(img.og.alt)}"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/${s.fonts.files[0].file}" as="font" type="font/woff2" crossorigin>
@@ -207,7 +212,7 @@ ${pg.sections.map(x => sections[x.type](x)).join('\n')}
 <script>${script}</script>${!s.concept && !LIVE_TEST && s.analytics && s.analytics.token ? `\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(s.analytics.token)}"}'></script>` : ''}${!s.concept && !LIVE_TEST && s.metricool && s.metricool.hash ? `\n<!-- Metricool --><script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"${esc(s.metricool.hash)}"})});</script><!-- End Metricool -->` : ''}
 </body>
 </html>
-`;
+`);
 };
 
 for (const pg of s.pages) fs.writeFileSync(path.join(out, pg.file), page(pg));
@@ -217,7 +222,7 @@ fs.writeFileSync(path.join(out, '404.html'), page({ file: '404.html', title: `Pa
 for (const [f, to] of [['favicon.svg', 'favicon.svg'], ['favicon-32.png', 'favicon-32.png'], ['favicon-180.png', 'apple-touch-icon.png']]) fs.copyFileSync(path.join(__dirname, 'assets/logo', f), path.join(out, to));
 fs.writeFileSync(path.join(out, 'CNAME'), s.host + '\n');
 fs.writeFileSync(path.join(out, 'robots.txt'), noindex ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${baseUrl}sitemap.xml\n`);
-if (!s.concept) fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${s.pages.map(pg => `<url><loc>${baseUrl}${pg.file === 'index.html' ? '' : pg.file}</loc></url>`).join('\n')}\n</urlset>\n`);
+if (!s.concept) fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${s.pages.map(pg => `<url><loc>${baseUrl}${address(pg.file)}</loc></url>`).join('\n')}\n</urlset>\n`);
 // Security headers for Cloudflare Pages (site/_headers) and security.txt (baseline WEB-02, OPS-04; Ken 2026-12-10).
 // The CSP allows the exact inline script and style of the built pages by sha256 hash, never 'unsafe-inline'.
 if (s.security) {

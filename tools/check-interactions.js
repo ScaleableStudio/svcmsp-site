@@ -10,7 +10,7 @@ const tools = path.resolve(root, cfg.images._toolsDir);
 require(path.join(tools, 'scripts/env'));
 const { chromium } = require(path.join(tools, 'node_modules/playwright'));
 let srv; const url = file => srv.url(file); // loopback http (tools/serve-site.js)
-const local = href => path.join(root, 'site', decodeURIComponent(new URL(href).pathname).replace(/^\/+/, '') || 'index.html');
+const local = href => { const rel = decodeURIComponent(new URL(href).pathname).replace(/^\/+/, '') || 'index.html'; return path.join(root, 'site', path.extname(rel) ? rel : rel + '.html'); };
 
 (async () => {
   srv = await require('./serve-site').start();
