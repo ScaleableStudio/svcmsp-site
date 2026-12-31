@@ -28,7 +28,7 @@ const budget = qa.pageBudgetBytes;
   // is simulated (nothing is sent); tools/check-enquiry.js covers the real route.
   const newPage = async opts => {
     const p = await browser.newPage(opts);
-    await p.route(u => u.hostname === 'static.cloudflareinsights.com' || u.hostname === 'cloudflareinsights.com', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+    await p.route(u => u.hostname === 'static.cloudflareinsights.com' || u.hostname === 'cloudflareinsights.com' || u.hostname === 'tracker.metricool.com', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: 'var beTracker = { t: function () {} };' }));
     if (s.enquiry.endpoint) await p.route(s.enquiry.endpoint, r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"ok":true}' }));
     return p;
   };

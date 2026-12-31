@@ -19,7 +19,7 @@ const local = href => path.join(root, 'site', decodeURIComponent(new URL(href).p
   const plainPage = browser.newPage.bind(browser);
   browser.newPage = async opts => {
     const p = await plainPage(opts);
-    await p.route(u => u.hostname === 'static.cloudflareinsights.com' || u.hostname === 'cloudflareinsights.com', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+    await p.route(u => u.hostname === 'static.cloudflareinsights.com' || u.hostname === 'cloudflareinsights.com' || u.hostname === 'tracker.metricool.com', r => r.fulfill({ status: 200, contentType: 'text/javascript', body: 'var beTracker = { t: function () {} };' }));
     return p;
   };
   const results = [];

@@ -204,7 +204,7 @@ ${pg.sections.map(x => sections[x.type](x)).join('\n')}
 <nav aria-label="Footer"><ul>${s.nav.concat(s.footerLinks, s.concept && s.artworkReview ? [{label:'Artwork review',href:s.artworkReview.file}] : []).filter(n => n.href !== 'index.html').map(n => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join('')}</ul></nav>
 <div><p><a href="${esc(s.parent.url)}">${esc(s.parent.label)}</a></p>${s.concept ? `<p class="small">${esc(s.conceptFooter)}</p>` : ''}</div>
 </div></footer>
-<script>${script}</script>${!s.concept && !LIVE_TEST && s.analytics && s.analytics.token ? `\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(s.analytics.token)}"}'></script>` : ''}
+<script>${script}</script>${!s.concept && !LIVE_TEST && s.analytics && s.analytics.token ? `\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(s.analytics.token)}"}'></script>` : ''}${!s.concept && !LIVE_TEST && s.metricool && s.metricool.hash ? `\n<!-- Metricool --><script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"${esc(s.metricool.hash)}"})});</script><!-- End Metricool -->` : ''}
 </body>
 </html>
 `;
@@ -231,7 +231,7 @@ if (s.security) {
   }
   const h = t => [...hashes[t]].map(x => `'sha256-${x}'`).join(' ');
   const csp = [`default-src 'self'`, `script-src 'self' ${h('script')} ${sec.scriptSrc.join(' ')}`, `style-src 'self' ${h('style')}`,
-    `img-src 'self' data:`, `font-src 'self'`, `connect-src 'self' ${sec.connectSrc.join(' ')}`, `form-action 'self' ${sec.formAction.join(' ')}`,
+    `img-src 'self' data: ${(sec.imgSrc || []).join(' ')}`.trim(), `font-src 'self'`, `connect-src 'self' ${sec.connectSrc.join(' ')}`, `form-action 'self' ${sec.formAction.join(' ')}`,
     `frame-ancestors 'none'`, `base-uri 'self'`, `object-src 'none'`, `upgrade-insecure-requests`].join('; ');
   const lines = ['/*', ...Object.entries(sec.headers).map(([k, v]) => `  ${k}: ${v}`),
     `  Strict-Transport-Security: max-age=${sec.hstsMaxAge}`,
