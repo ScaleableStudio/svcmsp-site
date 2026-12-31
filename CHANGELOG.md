@@ -1,5 +1,12 @@
 # Changes
 
+## 2026-12-30 — Clean page addresses for search
+
+- Google reported "Page with redirect": the sitemap, canonical tags and menu named `/services.html`, while the host answers at `/services` and redirects the other form. Google was being given addresses it cannot keep.
+- `build.js` now writes the clean form everywhere (sitemap, canonical, menus, links with #sections). Page files keep their names; no wording or design changed.
+- New `tools/check-addresses.js` (add `--live` after release) fails when the sitemap, canonicals and links disagree. The local server and interaction checks understand the clean form.
+- Checks: 8 pages and 180 internal links agree; `check.js` and `check-interactions.js` (233) pass; the old and new builds differ only in addresses and the security.txt expiry date.
+
 ## 2026-12-21 — "We sell outcomes" copy (draft, awaiting Ken's OK)
 
 - Ken asked for the site to take the stance "We sell outcomes". Home hero, intro, note, step text and the closing band now lead with results the service delivers (each traced to SCOPE-01 / the service levels), with the stance stated in the lede and the intro heading ("We sell outcomes, not tickets.").
